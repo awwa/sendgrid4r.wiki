@@ -1,0 +1,33 @@
+# [Suppressions](https://sendgrid.com/docs/API_Reference/Web_API_v3/Advanced_Suppression_Manager/suppressions.html)
+## POST
+Add recipient emails to the suppressions list for a given group.
+```Ruby
+emails = client.post_suppressed_emails(group.id, ["email1@address.com", "email2@address.com", "email3@address.com"])
+```
+
+## GET
+Get suppressions associated with a recipient email.
+```Ruby
+suppressions = client.get_suppressions("email@address.com")
+suppressions.each{|suppression|
+  puts suppression.id           # => 1
+  puts suppression.name         # => "Weekly Newsletter"
+  puts suppression.description  # => "The weekly newsletter"
+  puts suppression.suppressed   # => true/false
+}
+```
+
+## GET
+Retrieve suppressed emails for a group.
+```Ruby
+emails = client.get_suppressed_emails(100)
+emails.each{|email|
+  puts email
+}
+```
+
+## DELETE
+Delete a recipient email from the suppressions list for a given group.
+```Ruby
+client.delete_suppressed_email(100, "email1@address.com")
+```

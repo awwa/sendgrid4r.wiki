@@ -1,0 +1,18 @@
+# [Global Suppressions](https://sendgrid.com/docs/API_Reference/Web_API_v3/Advanced_Suppression_Manager/global_suppressions.html)
+## POST
+Add recipient emails to the global suppression group.
+```Ruby
+emails = client.post_global_suppressed_emails(["email1@address.com", "email2@address.com", "email3@address.com"])
+```
+
+## GET
+Check if an address is in the global suppressions group.
+```Ruby
+email1 = client.get_global_suppressed_email("email1@address.com")
+```
+
+## DELETE
+Delete a recipient email from the global suppressions group.
+```Ruby
+client.delete_global_suppressed_email("email1@address.com")
+```
