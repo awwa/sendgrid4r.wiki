@@ -3,26 +3,26 @@
 This gem allows you to quickly and easily access to SendGrid Web API v3 for Ruby.
 See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.html) for more detail
 
-- [Installation](installation)
+- [Installation](Installation)
 - Usage
-  - [Create a client instance](create-a-client-instance)
+  - [Create a client instance](Create-A-Client-Instance)
   - Advanced Suppression Manager
-    - [Groups](asm-groups)
-    - [Suppressions](asm-suppressions)
-    - [Global Suppressions](asm-global-suppressions)
+    - [Groups](Groups)
+    - [Suppressions](Suppressions)
+    - [Global Suppressions](Global-Suppressions)
   - Categories
-    - [Categories](categories)
+    - [Categories](Categories)
   - IP Management
-    - [IP Addresses](ips-addresses)
-    - [IP Pools](ips-pools)
+    - [IP Addresses](IP-Addresses)
+    - [IP Pools](IP-Pools)
     - [IP Warmup](IP-Warmup)
   - Settings
-    - [Enforced TLS](settings-enforced-tls)
+    - [Enforced TLS](Enforced-Tls)
   - Stats
-    - [Global Stats](stats-global)
-    - [Category Stats](stats-category)
-    - [Subuser Stats](stats-subuser)
-    - [Advanced Stats](stats-advanced)
+    - [Global Stats](Global-Stats)
+    - [Category Stats](Category-Stats)
+    - [Subuser Stats](Subuser-Stats)
+    - [Advanced Stats](Advanced-Stats)
   - Template Engine
-    - [Templates](templates)
-    - [Versions](templates-versions)
+    - [Templates](Templates)
+    - [Versions](Versions)
