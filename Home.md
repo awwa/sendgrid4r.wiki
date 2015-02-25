@@ -15,7 +15,7 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
   - IP Management
     - [IP Addresses](ips-addresses)
     - [IP Pools](ips-pools)
-    - [IP Warmup](ips-warmup)
+    - [IP Warmup](IP-Warmup)
   - Settings
     - [Enforced TLS](settings-enforced-tls)
   - Stats
