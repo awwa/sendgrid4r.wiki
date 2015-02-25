@@ -9,13 +9,13 @@ new_group = client.post_group("group_name", "group_desc")
 Retrieve all suppression groups associated with your account.
 ```Ruby
 groups = client.get_groups
-groups.each{|group|
+groups.each do |group|
   puts group.id                 # => 100
   puts group.name               # => "Newsletters"
   puts group.description        # => "Our monthly newsletter."
   puts group.last_email_sent_at # => "2014-09-04 01:34:43"
   puts group.unsubscribes       # => 400
-}
+end
 ```
 
 ## GET

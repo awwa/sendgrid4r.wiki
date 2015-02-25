@@ -9,21 +9,21 @@ emails = client.post_suppressed_emails(group.id, ["email1@address.com", "email2@
 Get suppressions associated with a recipient email.
 ```Ruby
 suppressions = client.get_suppressions("email@address.com")
-suppressions.each{|suppression|
+suppressions.each do |suppression|
   puts suppression.id           # => 1
   puts suppression.name         # => "Weekly Newsletter"
   puts suppression.description  # => "The weekly newsletter"
   puts suppression.suppressed   # => true/false
-}
+end
 ```
 
 ## GET
 Retrieve suppressed emails for a group.
 ```Ruby
 emails = client.get_suppressed_emails(100)
-emails.each{|email|
+emails.each do |email|
   puts email
-}
+end
 ```
 
 ## DELETE
