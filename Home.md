@@ -5,25 +5,24 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
 
 - [Installation](installation)
 - Usage
-  - [Create a client instance](usage/create-a-client-instance)
+  - [Create a client instance](create-a-client-instance)
   - Advanced Suppression Manager
-    - [Groups](usage/asm/groups)
-    - [Suppressions](usage/asm/suppressions)
-    - [Global Suppressions](usage/asm/global-suppressions)
+    - [Groups](asm-groups)
+    - [Suppressions](asm-suppressions)
+    - [Global Suppressions](asm-global-suppressions)
   - Categories
-    - [Categories](usage/categories/categories)
+    - [Categories](categories)
   - IP Management
-    - [IP Addresses](usage/ips/addresses)
-    - [IP Pools](usage/ips/pools)
-    - [IP Warmup](usage/ips/warmup)
+    - [IP Addresses](ips-addresses)
+    - [IP Pools](ips-pools)
+    - [IP Warmup](ips-warmup)
   - Settings
-    - [Enforced TLS](usage/settings/enforced-tls)
+    - [Enforced TLS](settings-enforced-tls)
   - Stats
-    - [Global Stats](usage/stats/global)
-    - [Category Stats](usage/stats/category)
-    - [Subuser Stats](usage/stats/subuser)
-    - [Advanced Stats](usage/stats/advanced)
+    - [Global Stats](stats-global)
+    - [Category Stats](stats-category)
+    - [Subuser Stats](stats-subuser)
+    - [Advanced Stats](stats-advanced)
   - Template Engine
-    - [Templates](templates/templates)
-    - [Versions](templates/versions)
-- [Contributing](contributing)
+    - [Templates](templates)
+    - [Versions](templates-versions)
