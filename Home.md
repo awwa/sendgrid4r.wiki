@@ -13,10 +13,10 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
   - Categories
     - [Categories](Categories)
   - Contacts
-    - [Custom-Fields](Custom-Fields)
+    - [Custom Fields](Custom-Fields)
     - [Lists](Lists)
     - [Recipients](Recipients)
-    - [Reserved-Fields](Reserved-Fields)
+    - [Reserved Fields](Reserved-Fields)
     - [Segemts](Segments)
   - IP Management
     - [IP Addresses](IP-Addresses)
