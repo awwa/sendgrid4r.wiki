@@ -1,5 +1,5 @@
 # [Versions](https://sendgrid.com/docs/API_Reference/Web_API_v3/Template_Engine/versions.html)
-## POST
+## #post_version
 Create a new version
 ```Ruby
 factory = SendGrid4r::VersionFactory.new
@@ -15,7 +15,7 @@ ver2 = factory.create("version2_name", "<%subject%> ver2", "<%body%> ver2", "<%b
 ver2 = client.post_version(template_id, ver2)
 ```
 
-## POST
+## #activate_version
 Activate a version.
 ```Ruby
 ver = client.activate_version(template_id, version_id)
@@ -29,7 +29,7 @@ puts ver.subject
 puts ver.updated_at
 ```
 
-## GET
+## #get_version
 Retrieve a specific version of template.
 ```Ruby
 ver = client.get_version(template_id, version_id)
@@ -43,7 +43,7 @@ puts ver.subject
 puts ver.update_at
 ```
 
-## PATCH
+## #patch_version
 Edit a version.
 ```Ruby
 edit_ver = client.get_version(template_id, version_id)
@@ -63,7 +63,7 @@ puts new_ver.subject
 puts new_ver.update_at
 ```
 
-## DELETE
+## #delete_version
 Delete a version.
 ```Ruby
 client.delete_version(template_id, version_id)

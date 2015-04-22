@@ -1,5 +1,5 @@
 # [Parse Webhook Stats](https://sendgrid.com/docs/API_Reference/Web_API_v3/Stats/parse.html)
-## GET
+## #get_parse_stats
 Gets statistics for Parse Webhook usage.
 ```Ruby
 stats = client.get_parse_stats(

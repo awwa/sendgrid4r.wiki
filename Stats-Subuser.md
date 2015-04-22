@@ -1,5 +1,5 @@
 # [Subuser Stats](https://sendgrid.com/docs/API_Reference/Web_API_v3/Stats/subusers.html)
-## GET
+## #get_subuser_stats
 Subuser Stats provide all of your user’s email statistics for your subuser accounts.
 ```Ruby
 stats = client.get_subuser_stats(
@@ -38,7 +38,7 @@ stats.each do |stat|
 end
 ```
 
-## GET
+## #get_subuser_stats_sums
 Gets the total sums of each email statistic metric for all subusers over the given date range.
 ```Ruby
 stats = client.get_subuser_stats_sums(

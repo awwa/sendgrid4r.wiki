@@ -7,17 +7,17 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
 - Usage
   - [Create a client instance](Create-A-Client-Instance)
   - Advanced Suppression Manager
-    - [Groups](Groups)
-    - [Suppressions](Suppressions)
-    - [Global Suppressions](Global-Suppressions)
+    - [Groups](Asm-Groups)
+    - [Suppressions](Asm-Suppressions)
+    - [Global Suppressions](Asm-Global-Suppressions)
   - Categories
     - [Categories](Categories)
   - Contacts
-    - [Custom Fields](Custom-Fields)
-    - [Lists](Lists)
-    - [Recipients](Recipients)
-    - [Reserved Fields](Reserved-Fields)
-    - [Segemts](Segments)
+    - [Custom Fields](Contacts-Custom-Fields)
+    - [Lists](Contacts-Lists)
+    - [Recipients](Contacts-Recipients)
+    - [Reserved Fields](Contacts-Reserved-Fields)
+    - [Segemts](Contacts-Segments)
   - IP Management
     - [IP Addresses](IP-Addresses)
     - [IP Pools](IP-Pools)
@@ -32,4 +32,4 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [Parse Stats](Stats-Parse)
   - Template Engine
     - [Templates](Templates)
-    - [Versions](Versions)
+    - [Versions](Templates-Versions)

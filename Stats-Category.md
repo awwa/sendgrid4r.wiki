@@ -1,5 +1,5 @@
 # [Category Stats](https://sendgrid.com/docs/API_Reference/Web_API_v3/Stats/categories.html)
-## GET
+## #get_category_stats
 Category Stats provide all of your user’s email statistics for your categories.
 ```Ruby
 stats = client.get_category_stats(

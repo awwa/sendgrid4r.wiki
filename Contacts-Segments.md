@@ -1,5 +1,5 @@
 # [Segments](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/api.html#-Segments)
-## POST
+## #post_segment
 Create a segment.
 ```Ruby
 condition_factory = SendGrid4r::Factory::ConditionFactory.new
@@ -26,7 +26,7 @@ segment.conditions.each do |condition|
 end
 ```
 
-## GET
+## #get_segments
 List all segments.
 ```Ruby
 segments = client.get_segments
@@ -44,7 +44,7 @@ segments.segments.each do |segment|
 end
 ```
 
-## GET
+## #get_segment
 List single segment.
 ```Ruby
 segment = client.get_segment(segment.id)
@@ -60,7 +60,7 @@ segment.conditions.each do |condition|
 end
 ```
 
-## PUT
+## #put_segment
 Update a single segment.
 ```Ruby
 condition_factory = SendGrid4r::Factory::ConditionFactory.new
@@ -87,7 +87,7 @@ segment.conditions.each do |condition|
 end
 ```
 
-## GET
+## #get_recipients_from_segment
 List the Recipients from a Single Segment.
 ```Ruby
 recipients = client.get_recipients_from_segment(segment.id)
@@ -104,7 +104,6 @@ recipients.recipients.each do |recipient|
 end
 ```
 
-## GET
 List Recipients from a single segment according to limit and offset.
 ```Ruby
 limit = 100
@@ -123,7 +122,7 @@ recipients.recipients.each do |recipient|
 end
 ```
 
-## DELETE
+## #delete_segment
 Delete a Single Segment.
 ```Ruby
 client.delete_segment(segment.id)

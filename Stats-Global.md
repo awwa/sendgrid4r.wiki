@@ -1,5 +1,5 @@
 # [Global Stats](https://sendgrid.com/docs/API_Reference/Web_API_v3/Stats/global.html)
-## GET
+## #get_global_stats
 Global Stats provide all of your user’s email statistics for a given date range.
 ```Ruby
 stats = client.get_global_stats(

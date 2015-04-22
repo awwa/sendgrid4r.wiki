@@ -1,5 +1,5 @@
 # [Custom Fields](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/api.html#-Custom-Fields)
-## POST
+## #post_custom_field
 Add a Single Custom Field.
 ```Ruby
 field = client.post_custom_field('birthday', 'text')
@@ -8,7 +8,7 @@ puts field.name  # => 'birthday'
 puts field.type  # => 'text'
 ```
 
-## GET
+## #get_custom_fields
 List Custom Field.
 ```Ruby
 fields = client.get_custom_fields
@@ -19,7 +19,7 @@ fields.each do |field|
 end
 ```
 
-## GET
+## #get_custom_field
 List a Single Custom Field.
 ```Ruby
 field = client.get_custom_field(field.id)
@@ -28,7 +28,7 @@ puts field.name # => 'birthday'
 puts field.type # => 'text'/'date'/'number'
 ```
 
-## DELETE
+## #delete_custom_field
 Delete a Single Custom Field.
 ```Ruby
 client.delete_custom_field(field.id)

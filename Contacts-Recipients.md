@@ -1,5 +1,5 @@
 # [Recipients](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/api.html#-Recipients)
-## POST
+## #post_recipient
 Add a Single Recipient.
 ```Ruby
 params = {}
@@ -23,7 +23,7 @@ puts recipient.last_opened    # => nil
 puts recipient.updated_at     # => Fixnum
 ```
 
-## GET
+## #get_recipients
 List Recipients.
 ```Ruby
 limit = 100
@@ -47,13 +47,13 @@ recipients.recipients.each do |recipient|
 end
 ```
 
-## GET
+## #get_recipients_count
 Get a count of recipients.
 ```Ruby
 puts client.get_recipients_count  # => Fixnum
 ```
 
-## GET
+## #search_recipients
 Read recipients matching search criteria.
 ```Ruby
 params = {}
@@ -77,7 +77,7 @@ recipients.recipients.each do |recipient|
 end
 ```
 
-## GET
+## #get_recipient
 List a Single Recipient.
 ```Ruby
 recipient = client.get_recipient('jones@example.com')
@@ -97,7 +97,7 @@ puts recipient.last_opened    # => nil
 puts recipient.updated_at     # => Fixnum
 ```
 
-## GET
+## #get_lists_recipient_belong
 List the recipient lists to which the recipient belongs.
 ```Ruby
 lists = client.get_lists_recipient_belong('jones@example.com')
@@ -108,7 +108,7 @@ lists.lists.each do |list|
 end
 ```
 
-## POST
+## #post_recipients
 Add Multiple Recipients.
 ```Ruby
 recipient1 = {}
@@ -129,7 +129,7 @@ puts result.new_count     # => Fixnum
 puts result.updated_count # => Fixnum
 ```
 
-## GET
+## #get_recipients_by_id
 Get Multiple Recipients.
 ```Ruby
 recipient_ids = ['jones@example.com', 'miller@example.com']
@@ -152,13 +152,13 @@ recipients.recipients.each do |recipient|
 end
 ```
 
-## DELETE
+## #delete_recipient
 Delete a Recipient.
 ```Ruby
 client.delete_recipient('jones@example.com')
 ```
 
-## DELETE
+## #delete_recipients
 Delete Multiple Recipients.
 ```Ruby
 recipient_ids = ['jones@example.com', 'miller@example.com']

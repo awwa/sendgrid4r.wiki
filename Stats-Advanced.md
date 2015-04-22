@@ -1,5 +1,5 @@
 # [Advanced Stats](https://sendgrid.com/docs/API_Reference/Web_API_v3/Stats/advanced.html)
-## GET
+## #get_geo_stats
 Gets email statistics by country and state/province.
 ```Ruby
 stats = client.get_geo_stats(
@@ -25,7 +25,7 @@ stats.each do |stat|
 end
 ```
 
-## GET
+## #get_devices_stats
 Gets email statistics by device type.
 ```Ruby
 stats = client.get_devices_stats(
@@ -48,7 +48,7 @@ stats.each do |stat|
 end
 ```
 
-## GET
+## #get_clients_stats
 Gets email statistics by client type.
 ```Ruby
 stats = client.get_clients_stats(
@@ -71,7 +71,7 @@ stats.each do |stat|
 end
 ```
 
-## GET
+## #get_clients_type_stats
 Gets email statistics for a single client type.
 ```Ruby
 stats = client.get_clients_type_stats(
@@ -96,7 +96,7 @@ stats.each do |stat|
 end
 ```
 
-## GET
+## #get_mailbox_provider_stats
 Gets email statistics by mailbox provider.
 ```Ruby
 stats = client.get_mailbox_provider_stats(
@@ -128,7 +128,7 @@ stats.each do |stat|
 end
 ```
 
-## GET
+## #get_browsers_stats
 Gets email statistics by browser.
 ```Ruby
 stats = client.get_browsers_stats(

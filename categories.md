@@ -1,5 +1,5 @@
 # [Categories](https://sendgrid.com/docs/API_Reference/Web_API_v3/Categories/categories.html)
-## GET
+## #get_categories
 Retrieve a list of your categories.
 ```Ruby
 categories = client.get_categories

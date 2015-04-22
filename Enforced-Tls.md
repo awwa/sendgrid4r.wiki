@@ -1,5 +1,5 @@
 # [Enforced TLS](https://sendgrid.com/docs/API_Reference/Web_API_v3/Settings/enforced_tls.html)
-## GET
+## #get_enforced_tls
 Get the current Enforced TLS settings.
 ```Ruby
 enforced_tls = client.get_enforced_tls
@@ -7,7 +7,7 @@ puts enforced_tls.require_tls         # => true/false
 puts enforced_tls.require_valid_cert  # => true/false
 ```
 
-## PATCH
+## #patch_enforced_tls
 Change the Enforced TLS settings.
 ```Ruby
 enforced_tls = client.get_enforced_tls

@@ -1,5 +1,5 @@
 # [Groups](https://sendgrid.com/docs/API_Reference/Web_API_v3/Advanced_Suppression_Manager/groups.html)
-## POST
+## #post_group
 Create a new suppression group.
 ```Ruby
 new_group = client.post_group('group_name', 'group_desc')
@@ -7,7 +7,7 @@ puts new_group.name         # => 'group_name'
 puts new_group.description  # => 'group_desc'
 ```
 
-## GET
+## #get_groups
 Retrieve all suppression groups associated with your account.
 ```Ruby
 groups = client.get_groups
@@ -20,7 +20,7 @@ groups.each do |group|
 end
 ```
 
-## GET
+## #get_group
 Get information on a single suppression group.
 ```Ruby
 group = client.get_group(100)
@@ -31,7 +31,7 @@ puts group.last_email_sent_at # => '2014-09-04 01:34:43'
 puts group.unsubscribes       # => Fixnum
 ```
 
-## PATCH
+## #patch_group
 Update a suppression group.
 ```Ruby
 new_group.name = 'group_edit'
@@ -43,7 +43,7 @@ puts edit_group.description   # => 'group_desc_edit'
 puts edit_group.unsubscribes  # => Fixnum
 ```
 
-## DELETE
+## #delete_group
 Delete a suppression group.
 ```Ruby
 client.delete_group(100)
