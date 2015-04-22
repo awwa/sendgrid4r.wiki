@@ -97,12 +97,12 @@ end
 ```
 
 ## GET
-Gets email statistics by email service provider (ESP).
+Gets email statistics by mailbox provider.
 ```Ruby
-stats = client.get_esp_stats(
+stats = client.get_mailbox_provider_stats(
   start_date: "2015-01-01"
 )
-stats = client.get_esp_stats(
+stats = client.get_mailbox_provider_stats(
   start_date: "2015-01-01",
   end_date:   "2015-01-02",
   aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK,
@@ -149,25 +149,5 @@ stats.each do |stat|
   end
   puts stat.name      # => "Firefox"
   puts stat.type      # => "browser"
-end
-```
-
-## GET
-Gets statistics for Parse Webhook usage.
-```Ruby
-stats = client.get_parse_stats(
-  start_date: "2015-01-01"
-)
-stats = client.get_parse_stats(
-  start_date: "2015-01-01",
-  end_date:   "2015-01-02",
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK
-)
-stats.each do |stat|
-  puts stat.date      # => "2015-01-01"
-  stat.stats.each do |stat|
-    metrics = stat.metrics
-    puts metrics.received           # => 1
-  end
 end
 ```

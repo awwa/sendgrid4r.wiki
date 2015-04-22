@@ -1,14 +1,4 @@
 # [IP Addresses](https://sendgrid.com/docs/API_Reference/Web_API_v3/IP_Management/ip_addresses.html)
-## POST
-Add an IP to a pool.
-```Ruby
-ip = client.post_ip_to_pool("pool_name", "xxx.xxx.xxx.xxx")
-puts ip.ip            # => "xxx.xxx.xxx.xxx"
-puts ip.pools         # => ["test1"]
-puts ip.start_date    # => 140961600
-puts ip.warmup        # => true/false
-```
-
 ## GET
 See a list of all IPs and the IPs, including warm up status and pools.
 ```Ruby
@@ -17,7 +7,7 @@ ips.each do |ip|
   puts ip.ip            # => "xxx.xxx.xxx.xxx"
   puts ip.pools         # => ["new_test5"]
   puts ip.warmup        # => true/false
-  puts ip.start_date    # => 1409616000
+  puts ip.start_date    # => Time
   puts ip.subusers      # => ["username1", "username2"]
   puts ip.rdns          # => "01.email.test.com"
 end
@@ -31,7 +21,7 @@ ips.each do |ip|
   puts ip.ip            # => "xxx.xxx.xxx.xxx"
   puts ip.pools         # => ["new_test5"]
   puts ip.warmup        # => true/false
-  puts ip.start_date    # => 1409616000
+  puts ip.start_date    # => Time
 end
 ```
 
@@ -41,10 +31,20 @@ See which pools an IP address belongs to.
 ip_belong = client.get_ip("xxx.xxx.xxx.xxx")
 ip_belong.ips.each do |ip|
   puts ip.ip              # => "0.0.0.0"
-  puts ip.start_date      # => 1409616000
+  puts ip.start_date      # => Time
   puts ip.warmup          # => true/false
 end
 puts ip_belong.pool_name  # => "test1"
+```
+
+## POST
+Add an IP to a pool.
+```Ruby
+ip = client.post_ip_to_pool("pool_name", "xxx.xxx.xxx.xxx")
+puts ip.ip            # => "xxx.xxx.xxx.xxx"
+puts ip.pools         # => ["test1"]
+puts ip.start_date    # => Time
+puts ip.warmup        # => true/false
 ```
 
 ## DELETE

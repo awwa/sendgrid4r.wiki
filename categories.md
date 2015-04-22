@@ -4,12 +4,12 @@ Retrieve a list of your categories.
 ```Ruby
 categories = client.get_categories
 categories.each do |cat|
-  puts cat.category     # => "cat1"
+  puts cat.category     # => 'cat1'
 end
 ```
 ```Ruby
-categories = client.get_categories("abc", 100, 200)
+categories = client.get_categories('abc', 100, 200)
 categories.each do |cat|
-  puts cat.category     # => "cat1"
+  puts cat.category     # => 'cat1'
 end
 ```

@@ -25,10 +25,11 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
   - Settings
     - [Enforced TLS](Enforced-Tls)
   - Stats
-    - [Global Stats](Global-Stats)
-    - [Category Stats](Category-Stats)
-    - [Subuser Stats](Subuser-Stats)
-    - [Advanced Stats](Advanced-Stats)
+    - [Global Stats](Stats-Global)
+    - [Category Stats](Stats-Category)
+    - [Subuser Stats](Stats-Subuser)
+    - [Advanced Stats](Stats-Advanced)
+    - [Parse Stats](Stats-Parse)
   - Template Engine
     - [Templates](Templates)
     - [Versions](Versions)

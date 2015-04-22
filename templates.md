@@ -25,6 +25,15 @@ templates.each do |template|
 end
 ```
 
+## PATCH
+Edit a template.
+```Ruby
+template = client.patch_template(template_id, "edit_template_name")
+puts template.id
+puts template.name
+puts template.versions
+```
+
 ## GET
 Retrieve a single template
 ```Ruby
@@ -42,15 +51,6 @@ template.versions.each do |ver|
   puts ver.subject
   puts ver.updated_at
 end
-```
-
-## PATCH
-Edit a template.
-```Ruby
-template = client.patch_template(template_id, "edit_template_name")
-puts template.id
-puts template.name
-puts template.versions
 ```
 
 ### DELETE

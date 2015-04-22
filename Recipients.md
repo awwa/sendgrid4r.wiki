@@ -23,42 +23,12 @@ puts recipient.last_opened    # => nil
 puts recipient.updated_at     # => Fixnum
 ```
 
-## DELETE
-Delete Multiple Recipients.
-```Ruby
-recipient_ids = ['jones@example.com', 'miller@example.com']
-client.delete_recipients(recipient_ids)
-```
-
 ## GET
 List Recipients.
 ```Ruby
 limit = 100
 offset = 0
 recipients = client.get_recipients(limit, offset)
-recipients.recipients.each do |recipient|
-  puts recipient.created_at     # => Fixnum
-  recipient.custom_fields.each do |field|
-    puts field.id     # => Fixnum
-    puts field.name   # => 'birthday'
-    puts field.type   # => 'text'/'date'/'number'
-  end
-  puts recipient.email          # => 'jones@example.com'
-  puts recipient.first_name     # => 'Jones'
-  puts recipient.id             # => 'jones@example.com'
-  puts recipient.last_clicked   # => nil
-  puts recipient.last_emailed   # => nil
-  puts recipient.last_name      # => 'Jones'
-  puts recipient.last_opened    # => nil
-  puts recipient.updated_at     # => Fixnum
-end
-```
-
-## GET
-Get Multiple Recipients.
-```Ruby
-recipient_ids = ['jones@example.com', 'miller@example.com']
-recipients = client.get_recipients_by_id(recipient_ids)
 recipients.recipients.each do |recipient|
   puts recipient.created_at     # => Fixnum
   recipient.custom_fields.each do |field|
@@ -127,12 +97,6 @@ puts recipient.last_opened    # => nil
 puts recipient.updated_at     # => Fixnum
 ```
 
-## DELETE
-Delete a Recipient.
-```Ruby
-client.delete_recipient('jones@example.com')
-```
-
 ## GET
 List the recipient lists to which the recipient belongs.
 ```Ruby
@@ -163,4 +127,40 @@ result.error_indices.each do |index|
 end
 puts result.new_count     # => Fixnum
 puts result.updated_count # => Fixnum
+```
+
+## GET
+Get Multiple Recipients.
+```Ruby
+recipient_ids = ['jones@example.com', 'miller@example.com']
+recipients = client.get_recipients_by_id(recipient_ids)
+recipients.recipients.each do |recipient|
+  puts recipient.created_at     # => Fixnum
+  recipient.custom_fields.each do |field|
+    puts field.id     # => Fixnum
+    puts field.name   # => 'birthday'
+    puts field.type   # => 'text'/'date'/'number'
+  end
+  puts recipient.email          # => 'jones@example.com'
+  puts recipient.first_name     # => 'Jones'
+  puts recipient.id             # => 'jones@example.com'
+  puts recipient.last_clicked   # => nil
+  puts recipient.last_emailed   # => nil
+  puts recipient.last_name      # => 'Jones'
+  puts recipient.last_opened    # => nil
+  puts recipient.updated_at     # => Fixnum
+end
+```
+
+## DELETE
+Delete a Recipient.
+```Ruby
+client.delete_recipient('jones@example.com')
+```
+
+## DELETE
+Delete Multiple Recipients.
+```Ruby
+recipient_ids = ['jones@example.com', 'miller@example.com']
+client.delete_recipients(recipient_ids)
 ```

@@ -1,22 +1,4 @@
 # [Segments](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/api.html#-Segments)
-## GET
-List all segments.
-```Ruby
-segments = client.get_segments
-segments.segments.each do |segment|
-  puts segment.id           # => Fixnum
-  puts segment.name         # => 'Last Name Miller'
-  puts segment.list_id      # => nil
-  segment.conditions.each do |condition|
-    puts condition.field    # => 'last_name'
-    puts condition.value    # => 'Miller'
-    puts condition.operator # => 'eq'
-    puts condition.and_or   # => ''
-  end
-  puts segment.recipient_count  # => Fixnum
-end
-```
-
 ## POST
 Create a segment.
 ```Ruby
@@ -41,6 +23,24 @@ segment.conditions.each do |condition|
   puts condition.value        # => 'Miller'
   puts condition.operator     # => 'eq'
   puts condition.and_or       # => nil
+end
+```
+
+## GET
+List all segments.
+```Ruby
+segments = client.get_segments
+segments.segments.each do |segment|
+  puts segment.id           # => Fixnum
+  puts segment.name         # => 'Last Name Miller'
+  puts segment.list_id      # => nil
+  segment.conditions.each do |condition|
+    puts condition.field    # => 'last_name'
+    puts condition.value    # => 'Miller'
+    puts condition.operator # => 'eq'
+    puts condition.and_or   # => ''
+  end
+  puts segment.recipient_count  # => Fixnum
 end
 ```
 
@@ -87,18 +87,12 @@ segment.conditions.each do |condition|
 end
 ```
 
-## DELETE
-Delete a Single Segment.
-```Ruby
-client.delete_segment(segment.id)
-```
-
 ## GET
 List the Recipients from a Single Segment.
 ```Ruby
 recipients = client.get_recipients_from_segment(segment.id)
 recipients.recipients.each do |recipient|
-  puts recipient.created_at   # => 1422395108
+  puts recipient.created_at   # => Time
   puts recipient.email        # => 'e@example.com'
   puts recipient.first_name   # => 'Ed'
   puts recipient.id           # => 'e@example.com'
@@ -106,7 +100,7 @@ recipients.recipients.each do |recipient|
   puts recipient.emailed      # => nil
   puts recipient.name         # => nil
   puts recipient.opened       # => nil
-  puts recipient.updated_at   # => 1422395108
+  puts recipient.updated_at   # => Time
 end
 ```
 
@@ -117,7 +111,7 @@ limit = 100
 offset = 0
 recipients = client.get_recipients_from_segment(segment.id, limit, offset)
 recipients.recipients.each do |recipient|
-  puts recipient.created_at   # => 1422395108
+  puts recipient.created_at   # => Time
   puts recipient.email        # => 'e@example.com'
   puts recipient.first_name   # => 'Ed'
   puts recipient.id           # => 'e@example.com'
@@ -125,6 +119,12 @@ recipients.recipients.each do |recipient|
   puts recipient.emailed      # => nil
   puts recipient.name         # => nil
   puts recipient.opened       # => nil
-  puts recipient.updated_at   # => 1422395108
+  puts recipient.updated_at   # => Time
 end
+```
+
+## DELETE
+Delete a Single Segment.
+```Ruby
+client.delete_segment(segment.id)
 ```
