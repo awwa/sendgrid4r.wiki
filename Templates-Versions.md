@@ -3,68 +3,112 @@
 Create a new version
 ```Ruby
 factory = SendGrid4r::VersionFactory.new
-ver1 = factory.create("version1_name")
-ver1 = client.post_version(template_id, ver1)
-puts ver1.name          # => "version1_name"
-puts ver1.subject       # => "<%subject%>"
-puts ver1.html_content  # => "<%body%>"
-puts ver1.plain_content # => "<%body%>"
-puts ver1.active        # => 1
-
-ver2 = factory.create("version2_name", "<%subject%> ver2", "<%body%> ver2", "<%body%> ver2", 1)
-ver2 = client.post_version(template_id, ver2)
+ver = factory.create(name: 'version_name')
+new_ver = client.post_version(template.id, ver)
+puts new_ver.id             # => String
+puts new_ver.name           # => 'version_name'
+puts new_ver.subject        # => '<%subject%>'
+puts new_ver.html_content   # => '<%body%>'
+puts new_ver.plain_content  # => '<%body%>'
+puts new_ver.active         # => 0/1
+```
+With block call:
+```Ruby
+factory = SendGrid4r::VersionFactory.new
+ver = factory.create(name: 'version_name')
+client.post_version(template.id, ver) do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Templates::Versions.create_version(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Templates::Versions::Version
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPCreated
+end
 ```
 
 ## #activate_version
 Activate a version.
 ```Ruby
-ver = client.activate_version(template_id, version_id)
-puts ver.id
-puts ver.template_id
-puts ver.active
-puts ver.name
-puts ver.html_content
-puts ver.plain_content
-puts ver.subject
-puts ver.updated_at
+ver = client.activate_version(template.id, version.id)
+puts ver.active   # => 1
+```
+With block call:
+```Ruby
+client.activate_version(template.id, ver.id) do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Templates::Versions.create_version(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Templates::Versions::Version
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
+end
 ```
 
 ## #get_version
 Retrieve a specific version of template.
 ```Ruby
-ver = client.get_version(template_id, version_id)
-puts ver.id
-puts ver.template_id
-puts ver.active
-puts ver.name
-puts ver.html_content
-puts ver.plain_content
-puts ver.subject
-puts ver.update_at
+ver = client.get_version(template.id, version.id)
+puts ver.id             # => String
+puts ver.template_id    # => String
+puts ver.active         # => 0/1
+puts ver.name           # => 'version 1 name'
+puts ver.html_content   # => '<%body%>'
+puts ver.plain_content  # => '<%body%>'
+puts ver.subject        # => '<%subject%>'
+puts ver.update_at      # => '2014-03-19 18:56:33'
+```
+With block call:
+```Ruby
+client.get_version(template.id, ver.id) do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Templates::Versions.create_version(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Templates::Versions::Version
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
+end
 ```
 
 ## #patch_version
 Edit a version.
 ```Ruby
-edit_ver = client.get_version(template_id, version_id)
-edit_ver.name = "edit_version"
-edit_ver.subject = "edit<%subject%>edit"
-edit_ver.html_content = "edit<%body%>edit"
-edit_ver.plain_content = "edit<%body%>edit"
-edit_ver.active = 0
-new_ver = client.patch_version(template_id, version_id, edit_ver)
-puts new_ver.id
-puts new_ver.template_id
-puts new_ver.active
-puts new_ver.name
-puts new_ver.html_content
-puts new_ver.plain_content
-puts new_ver.subject
-puts new_ver.update_at
+edit_ver = client.get_version(template.id, ver.id)
+ver = client.patch_version(template.id, ver.id, edit_ver)
+puts ver.id             # => String
+puts ver.template_id    # => String
+puts ver.active         # => 0/1
+puts ver.name           # => 'version 1 name'
+puts ver.html_content   # => '<%body%>'
+puts ver.plain_content  # => '<%body%>'
+puts ver.subject        # => '<%subject%>'
+puts ver.update_at      # => '2014-03-19 18:56:33'
+```
+With block call:
+```Ruby
+edit_ver = client.get_version(template.id, ver.id)
+client.patch_version(template.id, ver.id, edit_ver) do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Templates::Versions.create_version(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Templates::Versions::Version
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
+end
 ```
 
 ## #delete_version
 Delete a version.
 ```Ruby
-client.delete_version(template_id, version_id)
+client.delete_version(template.id, version.id)
+```
+With block call:
+```Ruby
+client.delete_version(template.id, ver.id) do |resp, req, res|
+  puts req      # => RestClient::Request
+  puts res      # => Net::HTTPNoContent
+end
 ```

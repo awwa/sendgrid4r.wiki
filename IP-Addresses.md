@@ -12,6 +12,21 @@ ips.each do |ip|
   puts ip.rdns          # => "01.email.test.com"
 end
 ```
+With block call:
+```Ruby
+client.get_ips do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Addresses.create_addresses(
+      JSON.parse(resp)
+    )
+  puts resp   # => Array
+  resp.each do |address|
+    puts address # => SendGrid4r::REST::Ips::Addresses::Address
+  end
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
+end
+```
 
 ## #get_ips_assigned
 See only assigned IPs.
@@ -22,6 +37,21 @@ ips.each do |ip|
   puts ip.pools         # => ["new_test5"]
   puts ip.warmup        # => true/false
   puts ip.start_date    # => Time
+end
+```
+With block call:
+```Ruby
+client.get_ips_assigned do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Addresses.create_addresses(
+      JSON.parse(resp)
+    )
+  puts resp   # => Array
+  resp.each do |address|
+    puts address # => SendGrid4r::REST::Ips::Addresses::Address
+  end
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
 end
 ```
 
@@ -36,6 +66,18 @@ ip_belong.ips.each do |ip|
 end
 puts ip_belong.pool_name  # => "test1"
 ```
+With block call:
+```Ruby
+client.get_ip("xxx.xxx.xxx.xxx") do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Addresses.create_address(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Ips::Addresses::Address
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
+end
+```
 
 ## #post_ip_to_pool
 Add an IP to a pool.
@@ -46,9 +88,28 @@ puts ip.pools         # => ["test1"]
 puts ip.start_date    # => Time
 puts ip.warmup        # => true/false
 ```
+With block call:
+```Ruby
+@client.post_ip_to_pool("pool_name", "xxx.xxx.xxx.xxx") do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Addresses.create_address(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Ips::Addresses::Address
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPCreated
+end
+```
 
 ## #delete_ip_from_pool
 Remove an IP address from a pool.
 ```Ruby
 client.delete_ip_from_pool("pool_name", "xxx.xxx.xxx.xxx")
+```
+With block call:
+```Ruby
+client.delete_ip_from_pool("pool_name", "xxx.xxx.xxx.xxx") do |resp, req, res|
+  puts req  # => RestClient::Request
+  puts res  # => Net::HTTPNoContent
+end
 ```

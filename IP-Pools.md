@@ -5,6 +5,18 @@ Create an IP pool.
 pool = client.post_pool("name")
 puts pool.name        # => "marketing"
 ```
+With block call:
+```Ruby
+client.post_pool("name") do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Pools.create_pool(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Ips::Pools::Pool
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPCreated
+end
+```
 
 ## #get_pools
 List all IP pools.
@@ -12,6 +24,21 @@ List all IP pools.
 pools = client.get_pools
 pools.each do |pool|
   puts pool.name      # => "test1"
+end
+```
+With block call:
+```Ruby
+client.get_pools do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Pools.create_pools(
+      JSON.parse(resp)
+    )
+  puts resp   # => Array
+  resp.each do |pool|
+    puts pool   # => SendGrid4r::REST::Ips::Pools::Pool
+  end
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
 end
 ```
 
@@ -22,6 +49,18 @@ pool = client.get_pool("name")
 puts pool.name        # => "name"
 puts pool.ips.inspect # => ["167.89.21.3"]
 ```
+With block call:
+```Ruby
+client.get_pool("name") do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Pools.create_pool(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Ips::Pools::Pool
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
+end
+```
 
 ## #put_pool
 Update an IP pool’s name
@@ -29,9 +68,28 @@ Update an IP pool’s name
 client.put_pool("name", "new_pool_name")
 puts pool.name        # => "new_pool_name"
 ```
+With block call:
+```Ruby
+client.put_pool("name", "new_pool_name") do |resp, req, res|
+  resp =
+    SendGrid4r::REST::Ips::Pools.create_pool(
+      JSON.parse(resp)
+    )
+  puts resp   # => SendGrid4r::REST::Ips::Pools::Pool
+  puts req    # => RestClient::Request
+  puts res    # => Net::HTTPOK
+end
+```
 
 ## #delete_pool
 Delete an IP pool.
 ```Ruby
 client.delete_pool("name")
+```
+With block call:
+```Ruby
+client.delete_pool("name") do |resp, req, res|
+  puts req  # => RestClient::Request
+  puts res  # => Net::HTTPNoContent
+end
 ```
