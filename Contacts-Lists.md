@@ -79,7 +79,7 @@ client.patch_list(@list.id, 'edit_list') do |resp, req, res|
     )
   puts resp   # => SendGrid4r::REST::Contacts::Lists::List
   puts req    # => RestClient::Request
-  puts res    # => Net::HTTPCreated
+  puts res    # => Net::HTTPOK
 end
 ```
 
