@@ -1,5 +1,5 @@
 # [Subusers](https://sendgrid.com/docs/API_Reference/Web_API_v3/subusers.html)
-## get_subusers
+## #get_subusers
 List all Subusers for a parent.
 ```Ruby
 subusers = client.get_subusers(limit: 100, offset: 0, username: 'subuser')
@@ -24,7 +24,7 @@ client.get_subusers(
 end
 ```
 
-## post_subuser
+## #post_subuser
 ```Ruby
 subuser = client.post_subuser(
   username: 'subuser',
@@ -55,7 +55,7 @@ client.post_subuser(
 end
 ```
 
-## get_subuser_reputation
+## #get_subuser_reputation
 ```Ruby
 subusers = client.get_subuser_reputation(usernames: ['subuser'])
 expect(subusers).to be_a(Array)
@@ -80,7 +80,8 @@ client.get_subuser_reputation(
 end
 ```
 
-## put_subuser_assigned_ips
+<!--
+## #put_subuser_assigned_ips
 ```Ruby
 subuser = client.put_subuser_assigned_ips(username: 'subuser')
 subuser.ips.each do |ip|
@@ -101,3 +102,4 @@ client.put_subuser_assigned_ips(
   puts res    # => Net::HTTPOK
 end
 ```
+-->

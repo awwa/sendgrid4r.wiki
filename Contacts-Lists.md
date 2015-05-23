@@ -1,5 +1,5 @@
 # [Lists](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/api.html#-Lists)
-## post_list
+## #post_list
 Add a Single List.
 ```Ruby
 list = client.post_list('new_list')
@@ -20,7 +20,7 @@ client.post_list('new_list') do |resp, req, res|
 end
 ```
 
-## get_lists
+## #get_lists
 Read all Lists.
 ```Ruby
 lists = client.get_lists
@@ -42,7 +42,7 @@ client.get_lists do |resp, req, res|
 end
 ```
 
-## get_list
+## #get_list
 Get a Single List.
 ```Ruby
 list = client.get_list(list.id)
@@ -63,7 +63,7 @@ client.get_list(list.id) do |resp, req, res|
 end
 ```
 
-## patch_list
+## #patch_list
 Update a Single List.
 ```Ruby
 edit_list = client.patch_list(list.id, 'edit_list')
@@ -83,7 +83,7 @@ client.patch_list(@list.id, 'edit_list') do |resp, req, res|
 end
 ```
 
-## get_recipients_from_list
+## #get_recipients_from_list
 List Recipients from a Single List.
 ```Ruby
 limit = 100
@@ -116,7 +116,7 @@ client.get_recipients_from_list(list.id, limit, offset) do |resp, req, res|
 end
 ```
 
-## delete_recipient_from_list
+## #delete_recipient_from_list
 Delete a Single Recipient from a Single List.
 ```Ruby
 client.delete_recipient_from_list(list.id, 'e@example.com')
@@ -131,7 +131,7 @@ client.delete_recipient_from_list(
 end
 ```
 
-## delete_list
+## #delete_list
 Delete a Single List.
 ```Ruby
 client.delete_list(list.id)
@@ -144,7 +144,7 @@ client.delete_list(list.id) do |resp, req, res|
 end
 ```
 
-## delete_lists
+## #delete_lists
 Delete Multiple lists.
 ```Ruby
 list_ids = [list1.id, list2.id]
@@ -158,7 +158,7 @@ client.delete_lists([list1.id, list2.id]) do |resp, req, res|
 end
 ```
 
-## post_recipients_to_list
+## #post_recipients_to_list
 Add Multiple Recipients to a Single List.
 ```Ruby
 recipients = [@email1, @email2]
@@ -174,7 +174,7 @@ client.post_recipients_to_list(
 end
 ```
 
-## post_recipient_to_list
+## #post_recipient_to_list
 Add a Single Recipient to a List.
 ```Ruby
 recipient = {}
