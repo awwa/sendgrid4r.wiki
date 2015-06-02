@@ -29,7 +29,10 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [IP Pools](IP-Pools)
     - [IP Warmup](IP-Warmup)
   - Settings
-    - [Enforced TLS](Enforced-Tls)
+    - [Enforced TLS](Settings-EnforcedTls)
+    - [Mail](Settings-Mail)
+    - [Partner](Settings-Partner)
+    - [Tracking](Settings-Tracking)
   - Stats
     - [Global Stats](Stats-Global)
     - [Category Stats](Stats-Category)

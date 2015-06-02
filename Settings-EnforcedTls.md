@@ -25,7 +25,7 @@ Change the Enforced TLS settings.
 enforced_tls = client.get_enforced_tls
 enforced_tls.require_tls = true
 enforced_tls.require_valid_cert = true
-new_enforced_tls = client.patch_enforced_tls(enforced_tls)
+new_enforced_tls = client.patch_enforced_tls(params: enforced_tls)
 puts new_enforced_tls.require_tls         # => true/false
 puts new_enforced_tls.require_valid_cert  # => true/false
 ```
