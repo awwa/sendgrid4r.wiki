@@ -6,9 +6,6 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
 - [Installation](Installation)
 - Usage
   - [Create a client instance](Create-A-Client-Instance)
-<!--  - Email Activity
-    - [Email Activity](Email-Activity)
--->
   - Subusers
     - [Subusers](Subusers)
   - Api Keys
