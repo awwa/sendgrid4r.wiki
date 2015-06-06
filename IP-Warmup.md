@@ -4,7 +4,7 @@ Get all IPs that are currently warming up.
 ```Ruby
 warmup_ips = client.get_warmup_ips
 warmup_ips.each do |warmup_ip|
-  puts warmup_ip.ip         # => "xxx.xxx.xxx.xxx"
+  puts warmup_ip.ip         # => 'xxx.xxx.xxx.xxx'
   puts warmup_ip.start_date # => Time
 end
 ```
@@ -27,13 +27,13 @@ end
 ## #get_warmup_ip
 Get warmup status for a particular IP.
 ```Ruby
-warmup_ip = client.get_warmup_ip("xxx.xxx.xxx.xxx")
-puts warmup_ip.ip         # => "xxx.xxx.xxx.xxx"
+warmup_ip = client.get_warmup_ip(ip: 'xxx.xxx.xxx.xxx')
+puts warmup_ip.ip         # => 'xxx.xxx.xxx.xxx'
 puts warmup_ip.start_date # => Time
 ```
 With block call:
 ```Ruby
-client.get_warmup_ip("xxx.xxx.xxx.xxx") do |resp, req, res|
+client.get_warmup_ip(ip: 'xxx.xxx.xxx.xxx') do |resp, req, res|
   resp =
     SendGrid4r::REST::Ips::Warmup.create_warmup_ip(
       JSON.parse(resp)
@@ -47,13 +47,13 @@ end
 ## #post_warmup_ip
 Add an IP to warmup.
 ```Ruby
-warmup_ip = client.post_warmup_ip("xxx.xxx.xxx.xxx")
-puts warmup_ip.ip         # => "xxx.xxx.xxx.xxx"
+warmup_ip = client.post_warmup_ip(ip: 'xxx.xxx.xxx.xxx')
+puts warmup_ip.ip         # => 'xxx.xxx.xxx.xxx'
 puts warmup_ip.start_date # => Time
 ```
 With block call:
 ```Ruby
-client.post_warmup_ip("xxx.xxx.xxx.xxx") do |resp, req, res|
+client.post_warmup_ip(ip: 'xxx.xxx.xxx.xxx') do |resp, req, res|
   resp =
     SendGrid4r::REST::Ips::Warmup.create_warmup_ip(
       JSON.parse(resp)
@@ -68,11 +68,11 @@ end
 ## #delete_warmup_ip
 Remove an IP from warmup.
 ```Ruby
-client.delete_warmup_ip("xxx.xxx.xxx.xxx")
+client.delete_warmup_ip(ip: 'xxx.xxx.xxx.xxx')
 ```
 With block call:
 ```Ruby
-client.delete_warmup_ip("xxx.xxx.xxx.xxx") do |resp, req, res|
+client.delete_warmup_ip(ip: 'xxx.xxx.xxx.xxx') do |resp, req, res|
   puts req  # => RestClient::Request
   puts res  # => Net::HTTPNoContent
 end

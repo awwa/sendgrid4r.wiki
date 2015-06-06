@@ -4,12 +4,12 @@ See a list of all IPs and the IPs, including warm up status and pools.
 ```Ruby
 ips = client.get_ips
 ips.each do |ip|
-  puts ip.ip            # => "xxx.xxx.xxx.xxx"
-  puts ip.pools         # => ["new_test5"]
+  puts ip.ip            # => 'xxx.xxx.xxx.xxx'
+  puts ip.pools         # => ['new_test5']
   puts ip.warmup        # => true/false
   puts ip.start_date    # => Time
-  puts ip.subusers      # => ["username1", "username2"]
-  puts ip.rdns          # => "01.email.test.com"
+  puts ip.subusers      # => ['username1', 'username2']
+  puts ip.rdns          # => '01.email.test.com'
 end
 ```
 With block call:
@@ -33,8 +33,8 @@ See only assigned IPs.
 ```Ruby
 ips = client.get_ips_assigned
 ips.each do |ip|
-  puts ip.ip            # => "xxx.xxx.xxx.xxx"
-  puts ip.pools         # => ["new_test5"]
+  puts ip.ip            # => 'xxx.xxx.xxx.xxx'
+  puts ip.pools         # => ['new_test5']
   puts ip.warmup        # => true/false
   puts ip.start_date    # => Time
 end
@@ -58,17 +58,17 @@ end
 ## #get_ip
 See which pools an IP address belongs to.
 ```Ruby
-ip_belong = client.get_ip("xxx.xxx.xxx.xxx")
+ip_belong = client.get_ip(ip: 'xxx.xxx.xxx.xxx')
 ip_belong.ips.each do |ip|
-  puts ip.ip              # => "0.0.0.0"
+  puts ip.ip              # => '0.0.0.0'
   puts ip.start_date      # => Time
   puts ip.warmup          # => true/false
 end
-puts ip_belong.pool_name  # => "test1"
+puts ip_belong.pool_name  # => 'test1'
 ```
 With block call:
 ```Ruby
-client.get_ip("xxx.xxx.xxx.xxx") do |resp, req, res|
+client.get_ip(ip: 'xxx.xxx.xxx.xxx') do |resp, req, res|
   resp =
     SendGrid4r::REST::Ips::Addresses.create_address(
       JSON.parse(resp)
@@ -82,15 +82,17 @@ end
 ## #post_ip_to_pool
 Add an IP to a pool.
 ```Ruby
-ip = client.post_ip_to_pool("pool_name", "xxx.xxx.xxx.xxx")
-puts ip.ip            # => "xxx.xxx.xxx.xxx"
-puts ip.pools         # => ["test1"]
+ip = client.post_ip_to_pool(pool_name: 'pool_name', ip: 'xxx.xxx.xxx.xxx')
+puts ip.ip            # => 'xxx.xxx.xxx.xxx'
+puts ip.pools         # => ['test1']
 puts ip.start_date    # => Time
 puts ip.warmup        # => true/false
 ```
 With block call:
 ```Ruby
-@client.post_ip_to_pool("pool_name", "xxx.xxx.xxx.xxx") do |resp, req, res|
+@client.post_ip_to_pool(
+  pool_name: 'pool_name', ip: 'xxx.xxx.xxx.xxx'
+) do |resp, req, res|
   resp =
     SendGrid4r::REST::Ips::Addresses.create_address(
       JSON.parse(resp)
@@ -104,11 +106,13 @@ end
 ## #delete_ip_from_pool
 Remove an IP address from a pool.
 ```Ruby
-client.delete_ip_from_pool("pool_name", "xxx.xxx.xxx.xxx")
+client.delete_ip_from_pool(pool_name: 'pool_name', ip: 'xxx.xxx.xxx.xxx')
 ```
 With block call:
 ```Ruby
-client.delete_ip_from_pool("pool_name", "xxx.xxx.xxx.xxx") do |resp, req, res|
+client.delete_ip_from_pool(
+  pool_name: 'pool_name', ip: 'xxx.xxx.xxx.xxx'
+) do |resp, req, res|
   puts req  # => RestClient::Request
   puts res  # => Net::HTTPNoContent
 end

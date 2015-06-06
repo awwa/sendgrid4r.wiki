@@ -2,14 +2,14 @@
 ## #post_custom_field
 Add a Single Custom Field.
 ```Ruby
-field = client.post_custom_field('birthday', 'text')
+field = client.post_custom_field(name: 'birthday', type: 'text')
 puts field.id    # => Fixnum
 puts field.name  # => 'birthday'
 puts field.type  # => 'text'
 ```
 With block call:
 ```Ruby
-client.post_custom_field('birthday', 'text') do |resp, req, res|
+client.post_custom_field(name: 'birthday', type: 'text') do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::CustomFields.create_field(
       JSON.parse(resp)
@@ -46,14 +46,14 @@ end
 ## #get_custom_field
 List a Single Custom Field.
 ```Ruby
-field = client.get_custom_field(field.id)
+field = client.get_custom_field(custom_field_id: field.id)
 puts field.id   # => Fixnum
 puts field.name # => 'birthday'
 puts field.type # => 'text'/'date'/'number'
 ```
 With block call:
 ```Ruby
-client.get_custom_field(field.id) do |resp, req, res|
+client.get_custom_field(custom_field_id: field.id) do |resp, req, res|
   resp = SendGrid4r::REST::Contacts::CustomFields.create_field(
     JSON.parse(resp)
   )
@@ -66,12 +66,12 @@ end
 ## #delete_custom_field
 Delete a Single Custom Field.
 ```Ruby
-client.delete_custom_field(field.id)
+client.delete_custom_field(custom_field_id: field.id)
 ```
 With block call:
 ```Ruby
-client.delete_custom_field(field.id) do |resp, req, res|
+client.delete_custom_field(custom_field_id: field.id) do |resp, req, res|
   puts req  # => RestClient::Request
-  puts res  # => Net::HTTPNoContent
+  puts res  # => Net::HTTPAccepted
 end
 ```

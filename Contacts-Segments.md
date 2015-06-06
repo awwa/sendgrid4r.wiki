@@ -13,7 +13,7 @@ segment_factory = SendGrid4r::Factory::SegmentFactory.new
 params = segment_factory.create(
   name: 'segment_name', conditions: [condition]
 )
-segment = client.post_segment(params)
+segment = client.post_segment(params: params)
 puts segment.id               # => Fixnum
 puts segment.name             # => 'segement_name'
 puts segment.list_id          # => nil
@@ -38,7 +38,7 @@ segment_factory = SendGrid4r::Factory::SegmentFactory.new
 params = segment_factory.create(
   name: 'segment_name', conditions: [condition]
 )
-client.post_segment(params) do |resp, req, res|
+client.post_segment(params: params) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Segments.create_segment(
       JSON.parse(resp)
@@ -82,7 +82,7 @@ end
 ## #get_segment
 List single segment.
 ```Ruby
-segment = client.get_segment(segment.id)
+segment = client.get_segment(segment_id: segment.id)
 puts segment.id               # => Fixnum
 puts segment.name             # => 'segement_name'
 puts segment.list_id          # => nil
@@ -96,7 +96,7 @@ end
 ```
 With block call:
 ```Ruby
-client.get_segment(segment.id) do |resp, req, res|
+client.get_segment(segment_id: segment.id) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Segments.create_segment(
       JSON.parse(resp)
@@ -121,7 +121,7 @@ segment_factory = SendGrid4r::Factory::SegmentFactory.new
 edit_params = segment_factory.create(
   name: 'edit_segment_name', conditions: [edit_condition]
 )
-segment = @client.put_segment(segment.id, edit_params)
+segment = @client.put_segment(segment_id: segment.id, params: edit_params)
 puts segment.id               # => Fixnum
 puts segment.name             # => 'segement_name'
 puts segment.list_id          # => nil
@@ -146,7 +146,9 @@ segment_factory = SendGrid4r::Factory::SegmentFactory.new
 edit_params = segment_factory.create(
   name: 'edit_segment_name', conditions: [edit_condition]
 )
-client.put_segment(segment.id, edit_params) do |resp, req, res|
+client.put_segment(
+  segment_id: segment.id, params: edit_params
+) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Segments.create_segment(
       JSON.parse(resp)
@@ -160,7 +162,7 @@ end
 ## #get_recipients_from_segment
 List the Recipients from a Single Segment.
 ```Ruby
-recipients = client.get_recipients_from_segment(segment.id)
+recipients = client.get_recipients_from_segment(segment_id: segment.id)
 recipients.recipients.each do |recipient|
   puts recipient.created_at   # => Time
   puts recipient.email        # => 'e@example.com'
@@ -175,9 +177,8 @@ end
 ```
 List Recipients from a single segment according to limit and offset.
 ```Ruby
-limit = 100
-offset = 0
-recipients = client.get_recipients_from_segment(segment.id, limit, offset)
+recipients = client.get_recipients_from_segment(
+  segment_id: segment.id, limit: 100, offset: 0)
 recipients.recipients.each do |recipient|
   puts recipient.created_at   # => Time
   puts recipient.email        # => 'e@example.com'
@@ -192,7 +193,7 @@ end
 ```
 With block call:
 ```Ruby
-client.get_recipients_from_segment(segment.id) do |resp, req, res|
+client.get_recipients_from_segment(segment_id: segment.id) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Recipients.create_recipients(
       JSON.parse(resp)
@@ -206,11 +207,11 @@ end
 ## #delete_segment
 Delete a Single Segment.
 ```Ruby
-client.delete_segment(segment.id)
+client.delete_segment(segment_id: segment.id)
 ```
 With block call:
 ```Ruby
-client.delete_segment(segment.id) do |resp, req, res|
+client.delete_segment(segment_id: segment.id) do |resp, req, res|
   puts req  # => RestClient::Request
   puts res  # => Net::HTTPNoContent
 end

@@ -8,7 +8,7 @@ categories.each do |cat|
 end
 ```
 ```Ruby
-categories = client.get_categories('abc', 100, 200)
+categories = client.get_categories(category: 'abc', limit: 100, offset: 200)
 categories.each do |cat|
   puts cat.category     # => 'cat1'
 end

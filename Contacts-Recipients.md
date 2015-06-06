@@ -6,7 +6,7 @@ params = {}
 params['email'] = 'jones@example.com'
 params['last_name'] = 'Jones'
 params['pet'] = 'Fluffy'
-recipient = client.post_recipient(params)
+recipient = client.post_recipient(params: params)
 puts recipient.created_at     # => Fixnum
 recipient.custom_fields.each do |field|
   puts field.id     # => Fixnum
@@ -28,7 +28,7 @@ params = {}
 params['email'] = 'jones@example.com'
 params['last_name'] = 'Jones'
 params['pet'] = 'Fluffy'
-client.post_recipient(params) do |resp, req, res|
+client.post_recipient(params: params) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Recipients.create_recipient(
       JSON.parse(resp)
@@ -42,9 +42,7 @@ end
 ## #get_recipients
 List Recipients.
 ```Ruby
-limit = 100
-offset = 0
-recipients = client.get_recipients(limit, offset)
+recipients = client.get_recipients(limit: 100, offset: 0)
 recipients.recipients.each do |recipient|
   puts recipient.created_at     # => Fixnum
   recipient.custom_fields.each do |field|
@@ -94,7 +92,7 @@ Read recipients matching search criteria.
 ```Ruby
 params = {}
 params['email'] = 'jones@example.com'
-recipients = client.search_recipients(params)
+recipients = client.search_recipients(params: params)
 recipients.recipients.each do |recipient|
   puts recipient.created_at     # => Fixnum
   recipient.custom_fields.each do |field|
@@ -116,7 +114,7 @@ With block call:
 ```Ruby
 params = {}
 params['email'] = 'jones@example.com'
-client.search_recipients(params) do |resp, req, res|
+client.search_recipients(params: params) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Recipients.create_recipients(
       JSON.parse(resp)
@@ -130,7 +128,7 @@ end
 ## #get_recipient
 List a Single Recipient.
 ```Ruby
-recipient = client.get_recipient('jones@example.com')
+recipient = client.get_recipient(recipient_id: 'jones@example.com')
 puts recipient.created_at     # => Fixnum
 recipient.custom_fields.each do |field|
   puts field.id     # => Fixnum
@@ -148,7 +146,7 @@ puts recipient.updated_at     # => Fixnum
 ```
 With block call:
 ```Ruby
-client.get_recipient('jones@example.com') do |resp, req, res|
+client.get_recipient(recipient_id: 'jones@example.com') do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Recipients.create_recipient(
       JSON.parse(resp)
@@ -162,7 +160,7 @@ end
 ## #get_lists_recipient_belong
 List the recipient lists to which the recipient belongs.
 ```Ruby
-lists = client.get_lists_recipient_belong('jones@example.com')
+lists = client.get_lists_recipient_belong(recipient_id: 'jones@example.com')
 lists.lists.each do |list|
   puts list.id              # => Fixnum
   puts list.name            # => 'listname'
@@ -171,7 +169,9 @@ end
 ```
 With block call:
 ```Ruby
-client.get_lists_recipient_belong('jones@example.com') do |resp, req, res|
+client.get_lists_recipient_belong(
+  recipient_id: 'jones@example.com'
+) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Lists.create_lists(
       JSON.parse(resp)
@@ -194,7 +194,7 @@ recipient2['email'] = 'miller@example.com'
 recipient2['last_name'] = 'Miller'
 recipient2['pet'] = 'FrouFrou'
 params = [recipient1, recipient2]
-result = client.post_recipients(params)
+result = client.post_recipients(recipients: params)
 puts result.error_count   # => Fixnum
 result.error_indices.each do |index|
   puts index              # => Fixnum
@@ -213,7 +213,7 @@ recipient2['email'] = @email2
 recipient2['last_name'] = @last_name2
 recipient2[@custom_field_name] = @pet2
 params = [recipient1, recipient2]
-client.post_recipients(params) do |resp, req, res|
+client.post_recipients(recipients: params) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Recipients.create_result(
       JSON.parse(resp)
@@ -228,7 +228,7 @@ end
 Get Multiple Recipients.
 ```Ruby
 recipient_ids = ['jones@example.com', 'miller@example.com']
-recipients = client.get_recipients_by_id(recipient_ids)
+recipients = client.get_recipients_by_id(recipient_ids: recipient_ids)
 recipients.recipients.each do |recipient|
   puts recipient.created_at     # => Fixnum
   recipient.custom_fields.each do |field|
@@ -249,7 +249,7 @@ end
 With block call:
 ```Ruby
 recipient_ids = ['jones@example.com', 'miller@example.com']
-@client.get_recipients_by_id(recipient_ids) do |resp, req, res|
+@client.get_recipients_by_id(recipient_ids: recipient_ids) do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Recipients.create_recipients(
       JSON.parse(resp)
@@ -263,11 +263,11 @@ end
 ## #delete_recipient
 Delete a Recipient.
 ```Ruby
-client.delete_recipient('jones@example.com')
+client.delete_recipient(recipient_id: 'jones@example.com')
 ```
 With block call:
 ```Ruby
-client.delete_recipient('jones@example.com') do |resp, req, res|
+client.delete_recipient(recipient_id: 'jones@example.com') do |resp, req, res|
   puts req  # => RestClient::Request
   puts res  # => Net::HTTPNoContent
 end
@@ -277,12 +277,12 @@ end
 Delete Multiple Recipients.
 ```Ruby
 recipient_ids = ['jones@example.com', 'miller@example.com']
-client.delete_recipients(recipient_ids)
+client.delete_recipients(emails: recipient_ids)
 ```
 With block call:
 ```Ruby
 recipient_ids = ['jones@example.com', 'miller@example.com']
-@client.delete_recipients(recipient_ids) do |resp, req, res|
+@client.delete_recipients(emails: recipient_ids) do |resp, req, res|
   puts req  # => RestClient::Request
   puts res  # => Net::HTTPNoContent
 end

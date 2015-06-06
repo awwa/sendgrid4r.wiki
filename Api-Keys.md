@@ -23,7 +23,7 @@ end
 ## #post_api_key
 Generate a new API Key for the authenticated user.
 ```Ruby
-api_key = client.post_api_key('New Api Key Name')
+api_key = client.post_api_key(name: 'New Api Key Name')
 puts api_key.name         # => 'New Api Key Name'
 puts api_key.api_key_id   # => 'xxxxxxxx'
 puts api_key.api_key      # => 'SG.yyyyyyyyyyy'
@@ -31,7 +31,7 @@ puts api_key.scope_set_id # => 'zzzzzzzz'
 ```
 With block call:
 ```Ruby
-client.post_api_key('New Api Key Name') do |resp, req, res|
+client.post_api_key(name: 'New Api Key Name') do |resp, req, res|
   resp =
     SendGrid4r::REST::Contacts::Lists.create_list(
       JSON.parse(resp)
@@ -45,11 +45,11 @@ end
 ## #delete_api_key
 Revoke an existing API Key.
 ```Ruby
-client.delete_api_key(api_key.api_key_id)
+client.delete_api_key(api_key_id: api_key.api_key_id)
 ```
 With block call:
 ```Ruby
-client.delete_api_key(api_key.api_key_id) do |resp, req, res|
+client.delete_api_key(api_key_id: api_key.api_key_id) do |resp, req, res|
   puts req  # => RestClient::Request
   puts res  # => Net::HTTPNoContent
 end
@@ -58,13 +58,17 @@ end
 ## #patch_api_key
 Update the name of an existing API Key.
 ```Ruby
-edit_api_key = client.patch_api_key(api_key.api_key_id, 'Edit Name')
+edit_api_key = client.patch_api_key(
+  api_key_id: api_key.api_key_id, name: 'Edit Name'
+)
 puts edit_api_key.api_key_id  # => String
 puts edit_api_key.name        # => 'Edit Name'
 ```
 With block call:
 ```Ruby
-client.patch_api_key(api_key.api_key_id, 'Edit Name') do |resp, req, res|
+client.patch_api_key(
+  api_key_id: api_key.api_key_id, name: 'Edit Name'
+) do |resp, req, res|
   resp =
     SendGrid4r::REST::ApiKeys.create_api_key(JSON.parse(resp))
   puts resp   # => SendGrid4r::REST::ApiKeys::ApiKey

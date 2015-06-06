@@ -2,13 +2,15 @@
 ## #post_group
 Create a new suppression group.
 ```Ruby
-new_group = client.post_group('group_name', 'group_desc')
+new_group = client.post_group(name: 'group_name', description: 'group_desc')
 puts new_group.name         # => 'group_name'
 puts new_group.description  # => 'group_desc'
 ```
 With block call:
 ```Ruby
-client.post_group('group_name', 'group_desc') do |resp, req, res|
+client.post_group(
+  name: 'group_name', description: 'group_desc'
+) do |resp, req, res|
   resp =
     SendGrid4r::REST::Asm::Groups.create_group(
       JSON.parse(resp)
@@ -23,7 +25,7 @@ Update a suppression group.
 ```Ruby
 new_group.name = 'group_edit'
 new_group.description = 'group_desc_edit'
-edit_group = client.patch_group(new_group.id, new_group)
+edit_group = client.patch_group(group_id: new_group.id, group: new_group)
 puts edit_group.id            # => Fixnum
 puts edit_group.name          # => 'group_edit'
 puts edit_group.description   # => 'group_desc_edit'
@@ -33,7 +35,7 @@ With block call:
 ```Ruby
 new_group.name = 'group_edit'
 new_group.description = 'group_desc_edit'
-client.patch_group(group.id, new_group) do |resp, req, res|
+client.patch_group(group_id: group.id, group: new_group) do |resp, req, res|
   resp =
     SendGrid4r::REST::Asm::Groups.create_group(
       JSON.parse(resp)
@@ -73,7 +75,7 @@ end
 ## #get_group
 Get information on a single suppression group.
 ```Ruby
-group = client.get_group(100)
+group = client.get_group(group_id: 100)
 puts group.id                 # => Fixnum
 puts group.name               # => 'Newsletters'
 puts group.description        # => 'Our monthly newsletter.'
@@ -82,7 +84,7 @@ puts group.unsubscribes       # => Fixnum
 ```
 With block call:
 ```Ruby
-client.get_group(100) do |resp, req, res|
+client.get_group(group_id: 100) do |resp, req, res|
   resp =
     SendGrid4r::REST::Asm::Groups.create_group(
       JSON.parse(resp)
@@ -95,11 +97,11 @@ end
 ## #delete_group
 Delete a suppression group.
 ```Ruby
-client.delete_group(100)
+client.delete_group(group_id: 100)
 ```
 With block call:
 ```Ruby
-@client.delete_group(100) do |resp, req, res|
+@client.delete_group(group_id: 100) do |resp, req, res|
   puts req  # => RestClient::Request
   puts res  # => Net::HTTPNoContent
 end
