@@ -11,6 +11,7 @@ end
 ```
 
 ## #post_subuser
+Create Subuser
 ```Ruby
 subuser = client.post_subuser(
   username: 'subuser',
@@ -26,36 +27,67 @@ subuser.ips.each do |ip|
 end
 ```
 
-## #get_subuser_reputation
+## #patch_subuser
+Enable/disable a subuser
 ```Ruby
-subusers = client.get_subuser_reputation(usernames: ['subuser'])
-expect(subusers).to be_a(Array)
-subusers.each do |subuser|
-  puts subuser.username   # => 'subuser'
-  puts subuser.reputation # => 99.9
+subuser = client.patch_subuser(username: 'subusername', disabled: true)
+# subuser is SendGrid4r::REST::Subusers::Subuser
+```
+
+## #delete_subuser
+Delete a subuser
+```Ruby
+client.delete_subuser(username: 'subusername')
+```
+
+## #get_subuser_monitor
+Retrieve monitor settings
+```Ruby
+monitor = client.get_subuser_monitor(
+  username: 'subusername', email: 'test@example.com', frequency: 1
+)
+# monitor is SendGrid4r::REST::Subusers::Monitor
+puts monitor.email      # => 'test@example.com'
+puts monitor.frequency  # => 1
+```
+
+## #post_subuser_monitor
+Create monitor settings
+```Ruby
+monitor = client.post_subuser_monitor(
+  username: 'subusername', email: 'test@example.com', frequency: 1
+)
+# monitor is SendGrid4r::REST::Subusers::Monitor
+```
+
+## #put_subuser_monitor
+Update monitor settings
+```Ruby
+monitor = client.put_subuser_monitor(
+  username: 'subusername', email: 'test@example.com', frequency: 1
+)
+# monitor is SendGrid4r::REST::Subusers::Monitor
+```
+
+## #delete_subuser_monitor
+Delete monitor settings
+```Ruby
+client.delete_subuser_monitor(username: 'subusername')
 end
 ```
 
-<!--
+## #get_subuser_reputation
+Retrieve Subuser Reputations
+```Ruby
+subusers = client.get_subuser_reputation(usernames: ['sub1', 'sub2'])
+subusers.each do |subuser|
+  # subuser is SendGrid4r::REST::Subusers::Subuser
+end
+```
+
 ## #put_subuser_assigned_ips
+Update IPs assigned to a subuser
 ```Ruby
-subuser = client.put_subuser_assigned_ips(username: 'subuser')
-subuser.ips.each do |ip|
-  puts ip     # => '1.2.3.4'
-end
+subuser = client.put_subuser_assigned_ips(username: 'subusername', ips: ['xx.xx.xx.xx', 'yy.yy.yy.yy'])
+# subuser is SendGrid4r::REST::Subusers::Subuser
 ```
-With block call:
-```Ruby
-client.put_subuser_assigned_ips(
-  username: 'subuser'
-) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Subusers.create_subuser(JSON.parse(resp))
-  resp.ips.each do |ip|
-    puts ip   # => '1.2.3.4'
-  end
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```
--->
