@@ -43,15 +43,3 @@ activities.each do |activity|
   activity.url              # => nil
 end
 ```
-With block call:
-```Ruby
-client.get_email_activities do |resp, req, res|
-  resp =
-    SendGrid4r::REST::EmailActivity.create_activities(JSON.parse(resp))
-  resp.each |activity|
-    puts activity  # => SendGrid4r::REST::EmailActivity::Activity
-  end
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```

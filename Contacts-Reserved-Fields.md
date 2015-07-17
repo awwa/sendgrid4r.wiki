@@ -8,15 +8,3 @@ fields.each do |field|
   puts field.type # => 'text'/'date'/'number'
 end
 ```
-With block call:
-```Ruby
-client.get_reserved_fields do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Contacts::ReservedFields.create_fields(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Contacts::ReservedFields::Fields
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```

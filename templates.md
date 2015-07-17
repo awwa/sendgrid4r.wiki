@@ -7,18 +7,6 @@ puts template.id          # => String
 puts template.name        # => 'new_template_name'
 puts template.versions    # => Array
 ```
-With block call:
-```Ruby
-client.post_template('new_template_name') do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Templates.create_template(
-      JSON.parse(resp)
-    )
-  puts resp     # => SendGrid4r::REST::Templates::Template
-  puts req      # => RestClient::Request
-  puts res      # => Net::HTTPCreated
-end
-```
 
 ## #get_templates
 Retrieve all templates.
@@ -34,18 +22,6 @@ templates.templates.each do |template|
     puts ver.name         # => 'example version'
     puts ver.updated_at   # => '2014-05-22 20:05:21'
   end
-end
-```
-With block call:
-```Ruby
-client.get_templates do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Templates.create_templates(
-      JSON.parse(resp)
-    )
-  puts resp     # => SendGrid4r::REST::Templates::Templates
-  puts req      # => RestClient::Request
-  puts res      # => Net::HTTPOK
 end
 ```
 
@@ -88,30 +64,9 @@ puts template.id          # => String
 puts template.name        # => 'edit_template_name'
 puts template.versions    # => Array
 ```
-With block call:
-```Ruby
-client.patch_template(
-  template.id, 'edit_template_name'
-) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Templates.create_template(
-      JSON.parse(resp)
-    )
-  puts resp     # => SendGrid4r::REST::Templates::Template
-  puts req      # => RestClient::Request
-  puts res      # => Net::HTTPOK
-end
-```
 
 ### #delete_template
 Delete a template.
 ```Ruby
 client.delete_template(template_id)
-```
-With block call:
-```Ruby
-client.delete_template(template.id) do |resp, req, res|
-  puts req      # => RestClient::Request
-  puts res      # => Net::HTTPNoContent
-end
 ```

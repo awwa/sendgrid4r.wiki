@@ -21,22 +21,3 @@ top_stats.each do |top_stat|
   end
 end
 ```
-With block call:
-```Ruby
-client.get_parse_stats(
-  start_date: '2015-01-01',
-  end_date: '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK
-) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Stats.create_top_stats(
-      JSON.parse(resp)
-    )
-  expect(resp).to be_a(Array)
-  resp.each do |stat|
-    expect(stat).to be_a(SendGrid4r::REST::Stats::TopStat)
-  end
-  expect(req).to be_a(RestClient::Request)
-  expect(res).to be_a(Net::HTTPOK)
-end
-```

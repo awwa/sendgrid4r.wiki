@@ -36,22 +36,3 @@ top_stats.each do |top_stat|
   end
 end
 ```
-With block call:
-```Ruby
-client.get_global_stats(
-  start_date: '2015-01-01',
-  end_date: '2015-01-01',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK # |DAY|WEEK|MONTH|
-) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Stats.create_top_stats(
-      JSON.parse(resp)
-    )
-  puts resp   # => Array
-  resp.stats.each do |stat|
-    puts stat # => SendGrid4r::REST::Stats::TopStat
-  end
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```

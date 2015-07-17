@@ -40,26 +40,6 @@ top_stats.each do |top_stat|
   end
 end
 ```
-With block call:
-```Ruby
-client.get_subuser_stats(
-  start_date: '2015-01-01',
-  end_date: '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK, # |DAY|WEEK|MONTH|
-  subusers: 'subusername'
-) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Stats.create_top_stats(
-      JSON.parse(resp)
-    )
-  puts resp   # => Array
-  resp.stats.each do |stat|
-    puts stat # => SendGrid4r::REST::Stats::TopStat
-  end
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```
 
 ## #get_subuser_stats_sums
 Gets the total sums of each email statistic metric for all subusers over the given date range.
@@ -97,24 +77,5 @@ top_stat.stats.each do |stat|
   puts stat.metrics.unsubscribes       # => 1
   puts stat.name      # => 'user1'
   puts stat.type      # => 'subuser'
-end
-```
-With block call:
-```Ruby
-client.get_subuser_stats_sums(
-  start_date: '2015-01-01',
-  end_date: '2015-01-02',
-  sort_by_metric: 'opens',
-  sort_by_direction: 'desc',
-  limit: 5,
-  offset: 0
-) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Stats.create_top_stat(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Stats::TopStat
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
 end
 ```

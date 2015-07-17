@@ -10,21 +10,6 @@ settings.each |setting|
   setting.enabled     # => true/false
 end
 ```
-With block call:
-```Ruby
-client.get_mail_settings(limit: 20, offset: 1) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings.create_results(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Results
-  resp.result.each |result|
-    puts result # => SendGrid4r::REST::Settings::Result
-  end
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```
 
 ## #get_settings_address_whitelist
 Get Address Whitelist Settings
@@ -33,18 +18,6 @@ address_whitelist = client.get_settings_address_whitelist
 puts address_whitelist.enabled  # => true/false
 address_whitelist.list.each |address|
   puts address                  # => 'email1@example.com'
-end
-```
-With block call:
-```Ruby
-client.get_settings_address_whitelist do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings::Mail.create_address_whitelist(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Mail::AddressWhitelist
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
 end
 ```
 
@@ -59,21 +32,6 @@ puts edit.enabled   # => true/false
 puts edit.list[0]   # => 'test@white.list.com'
 puts edit.list[1]   # => 'white.list.com'
 ```
-With block call:
-```Ruby
-params = client.get_settings_address_whitelist
-params.enabled = false
-params.list = ['test@white.list.com', 'white.list.com']
-client.patch_settings_address_whitelist(params: params) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings::Mail.create_address_whitelist(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Mail::AddressWhitelist
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```
 
 ## #get_settings_bcc
 Get BCC Settings
@@ -81,18 +39,6 @@ Get BCC Settings
 bcc = client.get_settings_bcc
 puts bcc.enabled  # => true/false
 puts bcc.email    # => 'test@bcc.com'
-```
-With block call:
-```Ruby
-client.get_settings_bcc do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings::Mail.create_bcc(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Mail::Bcc
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
 ```
 
 ## #patch_settings_bcc
@@ -105,21 +51,6 @@ edit = client.patch_settings_bcc(params: params)
 puts edit.enabled   # => true/false
 puts edit.email     # => 'test@bcc.com'
 ```
-With block call:
-```Ruby
-params = client.get_settings_bcc
-params.enabled = false
-params.email = 'test@bcc.com'
-client.patch_settings_bcc(params: params) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings::Mail.create_bcc(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Mail::Bcc
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```
 
 ## #get_settings_bounce_purge
 Get Bounce Purge Settings
@@ -128,18 +59,6 @@ bounce_purge = client.get_settings_bounce_purge
 puts bounce_purge.enabled       # => true/false
 puts bounce_purge.hard_bounces  # => 123
 puts bounce_purge.soft_bounces  # => 321
-```
-With block call:
-```Ruby
-client.get_settings_bounce_purge do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings::Mail.create_bounce_purge(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Mail::BouncePurge
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
 ```
 
 ## #patch_settings_bounce_purge
@@ -153,22 +72,6 @@ edit = client.patch_settings_bounce_purge(params: params)
 puts edit.enabled       # => true/false
 puts edit.hard_bounces  # => 123
 puts edit.soft_bounces  # => 321
-```
-With block call:
-```Ruby
-params = client.get_settings_bounce_purge
-params.enabled = true
-params.hard_bounces = 123
-params.hard_bounces = 321
-client.patch_settings_bounce_purge(params: params) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings::Mail.create_bounce_purge(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Mail::BouncePurge
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
 ```
 
 ## #get_settings_event_notification
