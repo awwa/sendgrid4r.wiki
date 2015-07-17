@@ -2,7 +2,7 @@
 ## #post_template
 Create a template
 ```Ruby
-template = client.post_template('new_template_name')
+template = client.post_template(name: 'new_template_name')
 puts template.id          # => String
 puts template.name        # => 'new_template_name'
 puts template.versions    # => Array
@@ -28,7 +28,7 @@ end
 ## #get_template
 Retrieve a single template
 ```Ruby
-template = client.get_template(template_id)
+template = client.get_template(template_id: template_id)
 puts template.id          # => String
 puts template.name        # => 'new_template_name'
 template.versions.each do |ver|
@@ -43,23 +43,13 @@ template.versions.each do |ver|
   puts ver.updated_at     # => '2014-05-22 20:05:21'
 end
 ```
-With block call:
-```Ruby
-client.get_template(template.id) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Templates.create_template(
-      JSON.parse(resp)
-    )
-  puts resp     # => SendGrid4r::REST::Templates::Template
-  puts req      # => RestClient::Request
-  puts res      # => Net::HTTPOK
-end
-```
 
 ## #patch_template
 Edit a template.
 ```Ruby
-template = client.patch_template(template.id, 'edit_template_name')
+template = client.patch_template(
+  template_id: template.id, name: 'edit_template_name'
+)
 puts template.id          # => String
 puts template.name        # => 'edit_template_name'
 puts template.versions    # => Array
@@ -68,5 +58,5 @@ puts template.versions    # => Array
 ### #delete_template
 Delete a template.
 ```Ruby
-client.delete_template(template_id)
+client.delete_template(template_id: template_id)
 ```
