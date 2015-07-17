@@ -1,15 +1,4 @@
 # [Links](https://sendgrid.com/docs/API_Reference/Web_API_v3/Whitelabel/links.html)
-## #get_api_keys
-List all API Keys belonging to the authenticated user.
-```Ruby
-api_keys = client.get_api_keys
-api_keys.result do |api_key|
-  puts api_key.name         # => 'A New Hope'
-  puts api_key.api_key_id   # => 'xxxxxxxx'
-  puts api_key.scope_set_id # => 'zzzzzzzz'
-end
-```
-
 ## #get_wl_links
 List all Links
 ```Ruby
