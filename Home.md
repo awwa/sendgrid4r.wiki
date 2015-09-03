@@ -18,6 +18,8 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [Global Suppressions](Asm-Global-Suppressions)
   - Categories
     - [Categories](Categories)
+  - Campaigns
+    - [Campaigns](Campaigns)
   - Contacts
     - [Custom Fields](Contacts-Custom-Fields)
     - [Lists](Contacts-Lists)
