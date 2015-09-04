@@ -18,14 +18,6 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [Global Suppressions](Asm-Global-Suppressions)
   - Categories
     - [Categories](Categories)
-  - Campaigns
-    - [Campaigns](Campaigns)
-  - Contacts
-    - [Custom Fields](Contacts-Custom-Fields)
-    - [Lists](Contacts-Lists)
-    - [Recipients](Contacts-Recipients)
-    - [Reserved Fields](Contacts-Reserved-Fields)
-    - [Segemts](Contacts-Segments)
   - IP Management
     - [IP Addresses](IP-Addresses)
     - [IP Pools](IP-Pools)
@@ -48,4 +40,12 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [Domains](Whitelabel-Domains)
     - [IPs](Whitelabel-IPs)
     - [Links](Whitelabel-Links)
+  - Marketing Campaign
+    - [Campaigns](Campaigns)
+    - Contacts
+      - [Custom Fields](Contacts-Custom-Fields)
+      - [Lists](Contacts-Lists)
+      - [Recipients](Contacts-Recipients)
+      - [Reserved Fields](Contacts-Reserved-Fields)
+      - [Segemts](Contacts-Segments)
 - [Test](Test)
