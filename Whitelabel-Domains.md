@@ -2,7 +2,10 @@
 ## #get_domains
 List all Domains
 ```Ruby
-domains = client.get_wl_domains
+domains = client.get_wl_domains(
+  limit: 100, offset: 0, exclude_subusers: true, username: 'subuser',
+  domain: 'example.com'
+)
 domains.each do |domain|
   # domain is SendGrid4r::REST::Whitelabel::Domains::Domain
   puts domain.id          # => 1

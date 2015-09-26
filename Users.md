@@ -22,3 +22,11 @@ params = {}
 params['city'] = 'Nakano'
 profile = client.patch_user_profile(params: params)
 ```
+
+## #get_user_account
+Get user account.
+```Ruby
+account = client.get_user_account
+puts account.type       # => 'free'
+puts account.reputation # => 99.7
+```

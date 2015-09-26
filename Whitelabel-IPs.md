@@ -2,7 +2,10 @@
 ## #get_wl_ips
 List all IPs
 ```Ruby
-ips = client.get_wl_ips
+ips = client.get_wl_ips(
+  limit: 100, offset: 0, exclude_subusers: true, username: 'subuser',
+  domain: 'example.com'
+)
 ips.each do |ip|
   # ip is SendGrid4r::REST::Whitelabel::Ips::Ip
   puts ip.id        # => 123
