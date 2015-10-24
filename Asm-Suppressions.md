@@ -1,4 +1,4 @@
-# [Suppressions](https://sendgrid.com/docs/API_Reference/Web_API_v3/Advanced_Suppression_Manager/suppressions.html)
+# [Suppressions](https://sendgrid.com/docs/API_Reference/Web_API_v3/Suppression_Management/suppressions.html)
 ## #post_suppressed_emails
 Add recipient emails to the suppressions list for a given group.
 ```Ruby

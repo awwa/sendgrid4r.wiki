@@ -25,11 +25,6 @@ domains.each do |domain|
   puts domain.dns.mail_cname.data   # => 'u7.wl.sendgrid.net'
   puts domain.dns.mail_cname.valid  # => true/false
 
-  puts domain.dns.spf.host          # => 'example.com'
-  puts domain.dns.spf.type          # => 'txt'
-  puts domain.dns.spf.data          # => 'v=spf1 include:u7.wl.sendgrid.net -all'
-  puts domain.dns.spf.valid         # => true/false
-
   puts domain.dns.dkim1.host        # => 's1._domainkey.example.com'
   puts domain.dns.dkim1.type        # => 'cname'
   puts domain.dns.dkim1.data        # => 's1._domainkey.u7.wl.sendgrid.net'

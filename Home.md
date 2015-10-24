@@ -6,10 +6,10 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
 - [Installation](Installation)
 - Usage
   - [Create a client instance](Create-A-Client-Instance)
-  - Users
-    - [Users](Users)
-  - Subusers
-    - [Subusers](Subusers)
+  - [Bounces](Bounces)
+  - [Subusers](Subusers)
+  - [Users](Users)
+  - [Cencel Scheduled Sends](Cancel-Scheduled-Sends)
   - Api Keys
     - [Api Keys](Api-Keys)
   - Advanced Suppression Manager

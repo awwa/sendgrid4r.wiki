@@ -1,4 +1,4 @@
-# [Groups](https://sendgrid.com/docs/API_Reference/Web_API_v3/Advanced_Suppression_Manager/groups.html)
+# [Groups](https://sendgrid.com/docs/API_Reference/Web_API_v3/Suppression_Management/groups.html)
 ## #post_group
 Create a new suppression group.
 ```Ruby
@@ -27,7 +27,6 @@ groups.each do |group|
   puts group.id                 # => Fixnum
   puts group.name               # => 'Newsletters'
   puts group.description        # => 'Our monthly newsletter.'
-  puts group.last_email_sent_at # => '2014-09-04 01:34:43'
   puts group.unsubscribes       # => Fixnum
 end
 ```
@@ -39,7 +38,6 @@ group = client.get_group(group_id: 100)
 puts group.id                 # => Fixnum
 puts group.name               # => 'Newsletters'
 puts group.description        # => 'Our monthly newsletter.'
-puts group.last_email_sent_at # => '2014-09-04 01:34:43'
 puts group.unsubscribes       # => Fixnum
 ```
 

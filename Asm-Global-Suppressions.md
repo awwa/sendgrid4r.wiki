@@ -1,4 +1,4 @@
-# [Global Suppressions](https://sendgrid.com/docs/API_Reference/Web_API_v3/Advanced_Suppression_Manager/global_suppressions.html)
+# [Global Suppressions](https://sendgrid.com/docs/API_Reference/Web_API_v3/Suppression_Management/global_suppressions.html)
 ## #post_global_suppressed_emails
 Add recipient emails to the global suppression group.
 ```Ruby
