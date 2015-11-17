@@ -1,28 +1,4 @@
 # [Recipients](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/api.html#-Recipients)
-## #post_recipient
-Add a Single Recipient.
-```Ruby
-params = {}
-params['email'] = 'jones@example.com'
-params['last_name'] = 'Jones'
-params['pet'] = 'Fluffy'
-recipient = client.post_recipient(params: params)
-puts recipient.created_at     # => Fixnum
-recipient.custom_fields.each do |field|
-  puts field.id     # => Fixnum
-  puts field.name   # => 'birthday'
-  puts field.type   # => 'text'/'date'/'number'
-end
-puts recipient.email          # => 'jones@example.com'
-puts recipient.first_name     # => 'Jones'
-puts recipient.id             # => 'jones@example.com'
-puts recipient.last_clicked   # => nil
-puts recipient.last_emailed   # => nil
-puts recipient.last_name      # => 'Jones'
-puts recipient.last_opened    # => nil
-puts recipient.updated_at     # => Fixnum
-```
-
 ## #get_recipients
 List Recipients.
 ```Ruby
