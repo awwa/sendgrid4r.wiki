@@ -2,9 +2,12 @@
 ## #post_group
 Create a new suppression group.
 ```Ruby
-new_group = client.post_group(name: 'group_name', description: 'group_desc')
+new_group = client.post_group(
+  name: 'group_name', description: 'group_desc', is_default: false
+)
 puts new_group.name         # => 'group_name'
 puts new_group.description  # => 'group_desc'
+puts new_group.is_default   # => false
 ```
 
 ## #patch_group
@@ -27,6 +30,8 @@ groups.each do |group|
   puts group.id                 # => Fixnum
   puts group.name               # => 'Newsletters'
   puts group.description        # => 'Our monthly newsletter.'
+  puts group.last_email_sent_at # => nil
+  puts group.is_default         # => true/false
   puts group.unsubscribes       # => Fixnum
 end
 ```
@@ -38,6 +43,8 @@ group = client.get_group(group_id: 100)
 puts group.id                 # => Fixnum
 puts group.name               # => 'Newsletters'
 puts group.description        # => 'Our monthly newsletter.'
+puts group.last_email_sent_at # => nil
+puts group.is_default         # => true/false
 puts group.unsubscribes       # => Fixnum
 ```
 

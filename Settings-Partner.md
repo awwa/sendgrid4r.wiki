@@ -29,22 +29,3 @@ edit = client.patch_settings_new_relic(params: params)
 puts edit.enabled     # => true/false
 puts edit.license_key # => 'key'
 ```
-
-## #get_settings_sendwithus
-Get SendWithUs Settings
-```Ruby
-partner = client.get_settings_sendwithus
-puts partner.enabled      # => true/false
-puts partner.license_key  # => 'key'
-```
-
-## #patch_settings_sendwithus
-Update SendWithUs Settings
-```Ruby
-params = client.get_settings_sendwithus
-params.enabled = false
-params.license_key = 'key'
-edit = client.patch_settings_sendwithus(params: params)
-puts edit.enabled     # => true/false
-puts edit.license_key # => 'key'
-```

@@ -12,7 +12,7 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
   - [Cencel Scheduled Sends](Cancel-Scheduled-Sends)
   - Api Keys
     - [Api Keys](Api-Keys)
-    - [Permissions](Permissions)
+    - [Permissions](Api-Keys-Permissions)
   - Suppression Management
     - [Groups](Asm-Groups)
     - [Suppressions](Asm-Suppressions)
