@@ -2,7 +2,7 @@
 
 Add this line to your application's Gemfile:
 
-    gem 'sendgrid4r'
+    gem 'sendgrid4r', '~> 1.5'
 
 And then execute:
 
