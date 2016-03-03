@@ -58,25 +58,6 @@ puts edit.utm_term      # => ''
 puts edit.utm_content   # => ''
 puts edit.utm_campaign  # => 'website'
 ```
-With block call:
-```Ruby
-params = client.get_settings_google_analytics
-params.enabled       = true
-params.utm_source    = 'sendgrid.net'
-params.utm_medium    = 'email'
-params.utm_term      = ''
-params.utm_content   = ''
-params.utm_campaign  = 'website'
-client.patch_settings_google_analytics(params: params) do |resp, req, res|
-  resp =
-    SendGrid4r::REST::Settings::Partner.create_google_analytics(
-      JSON.parse(resp)
-    )
-  puts resp   # => SendGrid4r::REST::Settings::Tracking::GoogleAnalytics
-  puts req    # => RestClient::Request
-  puts res    # => Net::HTTPOK
-end
-```
 
 ## #get_settings_open
 Get Open Tracking Settings

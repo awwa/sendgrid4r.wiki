@@ -37,6 +37,9 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
   - Template Engine
     - [Templates](Templates)
     - [Versions](Templates-Versions)
+  - Webhooks
+    - [Event Webhook](Webhooks-Event)
+    - [Parse API](Webhooks-Parse)
   - Whitelabel
     - [Domains](Whitelabel-Domains)
     - [IPs](Whitelabel-IPs)
