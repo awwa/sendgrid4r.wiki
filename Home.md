@@ -7,6 +7,9 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
 - Usage
   - [Create a client instance](Create-A-Client-Instance)
   - [Bounces](Bounces)
+  - [Blocks](Blocks)
+  - [Invalid Emails](InvalidEmails)
+  - [Spam Reports](SpamReports)
   - [Subusers](Subusers)
   - [Users](Users)
   - [Cencel Scheduled Sends](Cancel-Scheduled-Sends)
