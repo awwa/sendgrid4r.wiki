@@ -14,9 +14,9 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [Api Keys](Api-Keys)
     - [Permissions](Api-Keys-Permissions)
   - Suppression Management
-    - [Groups](Asm-Groups)
-    - [Suppressions](Asm-Suppressions)
-    - [Global Suppressions](Asm-Global-Suppressions)
+    - [Groups](Sm-Groups)
+    - [Suppressions](Sm-Suppressions)
+    - [Global Suppressions](Sm-Global-Suppressions)
   - Categories
     - [Categories](Categories)
   - IP Management
