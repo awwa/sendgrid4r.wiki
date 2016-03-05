@@ -1,5 +1,5 @@
 # [Invalid Emails](https://sendgrid.com/docs/API_Reference/Web_API_v3/invalid_emails.html)
-## #get_blocks
+## #get_invalid_emails
 List all invalid emails.
 ```Ruby
 invalid_emails = client.get_invalid_emails
