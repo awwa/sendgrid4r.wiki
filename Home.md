@@ -6,20 +6,25 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
 - [Installation](Installation)
 - Usage
   - [Create a client instance](Create-A-Client-Instance)
-  - [Bounces](Bounces)
   - [Blocks](Blocks)
+  - [Bounces](Bounces)
   - [Invalid Emails](InvalidEmails)
   - [Spam Reports](SpamReports)
   - [Subusers](Subusers)
   - [Users](Users)
   - [Cencel Scheduled Sends](Cancel-Scheduled-Sends)
+  - [IP Access Management](IP-Access-Management)
   - Api Keys
     - [Api Keys](Api-Keys)
     - [Permissions](Api-Keys-Permissions)
-  - Suppression Management
-    - [Groups](Sm-Groups)
-    - [Suppressions](Sm-Suppressions)
-    - [Global Suppressions](Sm-Global-Suppressions)
+  - Marketing Campaign
+    - [Campaigns](Campaigns)
+    - Contacts
+      - [Custom Fields](Contacts-Custom-Fields)
+      - [Lists](Contacts-Lists)
+      - [Recipients](Contacts-Recipients)
+      - [Reserved Fields](Contacts-Reserved-Fields)
+      - [Segemts](Contacts-Segments)
   - Categories
     - [Categories](Categories)
   - IP Management
@@ -37,7 +42,11 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [Subuser Stats](Stats-Subuser)
     - [Advanced Stats](Stats-Advanced)
     - [Parse Stats](Stats-Parse)
-  - Template Engine
+  - Suppression Management
+    - [Groups](Sm-Groups)
+    - [Suppressions](Sm-Suppressions)
+    - [Global Suppressions](Sm-Global-Suppressions)
+  - Transactional Templates
     - [Templates](Templates)
     - [Versions](Templates-Versions)
   - Webhooks
@@ -47,12 +56,4 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
     - [Domains](Whitelabel-Domains)
     - [IPs](Whitelabel-IPs)
     - [Links](Whitelabel-Links)
-  - Marketing Campaign
-    - [Campaigns](Campaigns)
-    - Contacts
-      - [Custom Fields](Contacts-Custom-Fields)
-      - [Lists](Contacts-Lists)
-      - [Recipients](Contacts-Recipients)
-      - [Reserved Fields](Contacts-Reserved-Fields)
-      - [Segemts](Contacts-Segments)
 - [Test](Test)
