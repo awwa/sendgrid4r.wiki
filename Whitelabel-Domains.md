@@ -144,7 +144,7 @@ see #get_wl_domains for details.
 Update a Domain
 ```Ruby
 domain = client.patch_wl_domain(
-  id: 1, domain: 'example.com', subdomain: 'mail'
+  id: 1, custom_spf: true, default: true
 )
 ```
 see #get_wl_domains for details.
@@ -210,15 +210,15 @@ domain = client.get_associated_wl_domain(username: 'subusername')
 ```
 see #get_wl_domains for details.
 
-## #disassociate_wl_domain
-Disassociate Domain
-```Ruby
-client.disassociate_wl_domain(username: 'subusername')
-```
-
 ## #associate_wl_domain
 Associate Domain
 ```Ruby
 domain = client.associate_wl_domain(id: 1, username: 'subusername')
 ```
 see #get_wl_domains for details.
+
+## #disassociate_wl_domain
+Disassociate Domain
+```Ruby
+client.disassociate_wl_domain(id: 1, username: 'subusername')
+```
