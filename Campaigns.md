@@ -1,12 +1,12 @@
 # [Campaigns](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/api_campaigns.html)
 ## #post_campaign
-Create a Campaign
+Create a Campaign with suppression_group_id
 ```Ruby
 campaign_factory = SendGrid4r::Factory::CampaignFactory.new
 params = campaign_factory.create(
   title: 'title', subject: 'subject', sender_id: 493,
   list_ids: [345], categories: ['cat1'],
-  suppression_group_id: 123, html_content: 'html',
+  suppression_group_id: 123, ip_pool: 'marketing', html_content: 'html',
   plain_content: 'plain')
 campaign = client.post_campaign(params: params)
 puts campaign.id                    # => 986724
@@ -17,6 +17,29 @@ puts campaign.list_ids              # => [345]
 puts campaign.segment_ids           # => [110]
 puts campaign.categories            # => ['cat1']
 puts campaign.suppression_group_id  # => 123
+puts campaign.ip_pool               # => 'marketing'
+puts campaign.html_content          # => 'html'
+puts campaign.plain_content         # => 'plain'
+```
+
+Create a Campaign with custom_unsubscribe_url
+```Ruby
+campaign_factory = SendGrid4r::Factory::CampaignFactory.new
+params = campaign_factory.create(
+  title: 'title', subject: 'subject', sender_id: 493,
+  list_ids: [345], categories: ['cat1'],
+  custom_unsubscribe_url: 'https://custom.unsubscribe.url',
+  ip_pool: 'marketing', html_content: 'html', plain_content: 'plain')
+campaign = client.post_campaign(params: params)
+puts campaign.id                    # => 986724
+puts campaign.title                 # => 'title'
+puts campaign.subject               # => 'subject'
+puts campaign.sender_id             # => 493
+puts campaign.list_ids              # => [345]
+puts campaign.segment_ids           # => [110]
+puts campaign.categories            # => ['cat1']
+puts campaign.custom_unsubscribe_url# => 'https://custom.unsubscribe.url'
+puts campaign.ip_pool               # => 'marketing'
 puts campaign.html_content          # => 'html'
 puts campaign.plain_content         # => 'plain'
 ```
@@ -34,6 +57,8 @@ campaigns.result.each do |campaign|
   puts campaign.segment_ids           # => [110]
   puts campaign.categories            # => ['cat1']
   puts campaign.suppression_group_id  # => 123
+  puts campaign.custom_unsubscribe_url# => 'https://custom.unsubscribe.url'
+  puts campaign.ip_pool               # => 'marketing'
   puts campaign.html_content          # => 'html'
   puts campaign.plain_content         # => 'plain'
 end
@@ -51,6 +76,8 @@ puts campaign.list_ids              # => [345]
 puts campaign.segment_ids           # => [110]
 puts campaign.categories            # => ['cat1']
 puts campaign.suppression_group_id  # => 123
+puts campaign.custom_unsubscribe_url# => 'https://custom.unsubscribe.url'
+puts campaign.ip_pool               # => 'marketing'
 puts campaign.html_content          # => 'html'
 puts campaign.plain_content         # => 'plain'
 ```
@@ -77,6 +104,8 @@ puts campaign.list_ids              # => [345]
 puts campaign.segment_ids           # => [110]
 puts campaign.categories            # => ['cat1']
 puts campaign.suppression_group_id  # => 123
+puts campaign.custom_unsubscribe_url# => 'https://custom.unsubscribe.url'
+puts campaign.ip_pool               # => 'marketing'
 puts campaign.html_content          # => 'html'
 puts campaign.plain_content         # => 'plain'
 ```
