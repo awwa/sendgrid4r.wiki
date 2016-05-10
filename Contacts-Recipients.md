@@ -42,7 +42,7 @@ recipients.recipients.each do |recipient|
   end
   puts recipient.email          # => 'jones@example.com'
   puts recipient.first_name     # => 'Jones'
-  puts recipient.id             # => 'jones@example.com'
+  puts recipient.id             # => 'am9uZXNAZXhhbXBsZS5jb20='
   puts recipient.last_clicked   # => nil
   puts recipient.last_emailed   # => nil
   puts recipient.last_name      # => 'Jones'
