@@ -2,7 +2,7 @@
 ## #get_global_unsubscribes
 List all globally unsubscribed email addresses
 ```Ruby
-global_unsubscribes = @client.get_global_unsubscribes
+global_unsubscribes = client.get_global_unsubscribes
 global_unsubscribes.each do |global_unsubscribe|
   puts global_unsubscribe.created # => Time
   puts global_unsubscribe.email   # 'email1@address.com'

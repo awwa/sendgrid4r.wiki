@@ -12,7 +12,7 @@ recipients.recipients.each do |recipient|
   end
   puts recipient.email          # => 'jones@example.com'
   puts recipient.first_name     # => 'Jones'
-  puts recipient.id             # => 'jones@example.com'
+  puts recipient.id             # => 'am9uZXNAZXhhbXBsZS5jb20='
   puts recipient.last_clicked   # => nil
   puts recipient.last_emailed   # => nil
   puts recipient.last_name      # => 'Jones'
@@ -54,7 +54,7 @@ end
 ## #get_recipient
 List a Single Recipient.
 ```Ruby
-recipient = client.get_recipient(recipient_id: 'jones@example.com')
+recipient = client.get_recipient(recipient_id: 'am9uZXNAZXhhbXBsZS5jb20=')
 puts recipient.created_at     # => Fixnum
 recipient.custom_fields.each do |field|
   puts field.id     # => Fixnum
@@ -63,7 +63,7 @@ recipient.custom_fields.each do |field|
 end
 puts recipient.email          # => 'jones@example.com'
 puts recipient.first_name     # => 'Jones'
-puts recipient.id             # => 'jones@example.com'
+puts recipient.id             # => 'am9uZXNAZXhhbXBsZS5jb20='
 puts recipient.last_clicked   # => nil
 puts recipient.last_emailed   # => nil
 puts recipient.last_name      # => 'Jones'
@@ -74,7 +74,7 @@ puts recipient.updated_at     # => Fixnum
 ## #get_lists_recipient_belong
 List the recipient lists to which the recipient belongs.
 ```Ruby
-lists = client.get_lists_recipient_belong(recipient_id: 'jones@example.com')
+lists = client.get_lists_recipient_belong(recipient_id: 'am9uZXNAZXhhbXBsZS5jb20=')
 lists.lists.each do |list|
   puts list.id              # => Fixnum
   puts list.name            # => 'listname'
@@ -94,19 +94,22 @@ recipient2['email'] = 'miller@example.com'
 recipient2['last_name'] = 'Miller'
 recipient2['pet'] = 'FrouFrou'
 params = [recipient1, recipient2]
-result = client.post_recipients(recipients: params)
+result = client.post_recipients(params: params)
 puts result.error_count   # => Fixnum
 result.error_indices.each do |index|
   puts index              # => Fixnum
 end
 puts result.new_count     # => Fixnum
+puts result.persisted_recipients.do |recipient_id|
+  puts recipient_id       # => String
+end
 puts result.updated_count # => Fixnum
 ```
 
 ## #get_recipients_by_id
 Get Multiple Recipients.
 ```Ruby
-recipient_ids = ['jones@example.com', 'miller@example.com']
+recipient_ids = ['am9uZXNAZXhhbXBsZS5jb20=', 'bWlsbGVyQGV4YW1wbGUuY29t']
 recipients = client.get_recipients_by_id(recipient_ids: recipient_ids)
 recipients.recipients.each do |recipient|
   puts recipient.created_at     # => Fixnum
@@ -117,7 +120,7 @@ recipients.recipients.each do |recipient|
   end
   puts recipient.email          # => 'jones@example.com'
   puts recipient.first_name     # => 'Jones'
-  puts recipient.id             # => 'jones@example.com'
+  puts recipient.id             # => 'am9uZXNAZXhhbXBsZS5jb20='
   puts recipient.last_clicked   # => nil
   puts recipient.last_emailed   # => nil
   puts recipient.last_name      # => 'Jones'
@@ -135,6 +138,6 @@ client.delete_recipient(recipient_id: 'jones@example.com')
 ## #delete_recipients
 Delete Multiple Recipients.
 ```Ruby
-recipient_ids = ['jones@example.com', 'miller@example.com']
+recipient_ids = ['am9uZXNAZXhhbXBsZS5jb20=', 'bWlsbGVyQGV4YW1wbGUuY29t']
 client.delete_recipients(emails: recipient_ids)
 ```

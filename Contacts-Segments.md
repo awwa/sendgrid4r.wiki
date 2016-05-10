@@ -74,7 +74,7 @@ segment_factory = SendGrid4r::Factory::SegmentFactory.new
 edit_params = segment_factory.create(
   name: 'edit_segment_name', conditions: [edit_condition]
 )
-segment = @client.put_segment(segment_id: segment.id, params: edit_params)
+segment = client.put_segment(segment_id: segment.id, params: edit_params)
 puts segment.id               # => Fixnum
 puts segment.name             # => 'segement_name'
 puts segment.list_id          # => nil

@@ -47,7 +47,7 @@ recipients.recipients.each do |recipient|
   puts recipient.created_at   # => Time
   puts recipient.email        # => 'e@example.com'
   puts recipient.first_name   # => 'Ed'
-  puts recipient.id           # => 'e@example.com'
+  puts recipient.id           # => 'am9uZXNAZXhhbXBsZS5jb20='
   puts recipient.last_clicked # => nil
   puts recipient.emailed      # => nil
   puts recipient.name         # => nil
@@ -60,7 +60,7 @@ end
 Delete a Single Recipient from a Single List.
 ```Ruby
 client.delete_recipient_from_list(
-  list_id: list.id, recipient_id: 'e@example.com'
+  list_id: list.id, recipient_id: 'am9uZXNAZXhhbXBsZS5jb20='
 )
 ```
 
@@ -80,17 +80,26 @@ client.delete_lists(list_ids: list_ids)
 ## #post_recipients_to_list
 Add Multiple Recipients to a Single List.
 ```Ruby
-recipients = [@email1, @email2]
-client.post_recipients_to_list(list_id: list.id, recipients: recipients)
+recipient1 = {}
+recipient1['email'] = 'jones@example.com'
+recipient1['last_name'] = 'Jones'
+recipient1['pet'] = 'Fluffy'
+recipient2 = {}
+recipient2['email'] = 'miller@example.com'
+recipient2['last_name'] = 'Miller'
+recipient2['pet'] = 'FrouFrou'
+result = client.post_recipients(params: [recipient1, recipient2])
+client.post_recipients_to_list(list_id: list.id, recipients: result.persisted_recipients)
 ```
 
 ## #post_recipient_to_list
 Add a Single Recipient to a List.
 ```Ruby
 recipient = {}
-recipient['email'] = @email1
-recipient['last_name'] = @last_name1
-recipient['custom_field_name'] = 'pet'
-recipient = @client.post_recipient(recipient)
-client.post_recipient_to_list(list_id: list.id, recipient_id: recipient.id)
+recipient['email'] = 'jones@example.com'
+recipient['last_name'] = 'Jones'
+recipient['pet'] = 'Fluffy'
+result = client.post_recipients(params: [recipient])
+recipient_id = result.persisted_recipients[0]
+client.post_recipient_to_list(list_id: list.id, recipient_id: recipient_id)
 ```
