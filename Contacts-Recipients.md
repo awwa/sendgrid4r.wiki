@@ -99,6 +99,10 @@ puts result.error_count   # => Fixnum
 result.error_indices.each do |index|
   puts index              # => Fixnum
 end
+result.errors.each do |error|
+  puts error.error_indices# => Array
+  puts error.message      # => String
+end
 puts result.new_count     # => Fixnum
 puts result.persisted_recipients.do |recipient_id|
   puts recipient_id       # => String

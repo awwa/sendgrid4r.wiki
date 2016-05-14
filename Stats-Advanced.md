@@ -1,4 +1,7 @@
 # [Advanced Stats](https://sendgrid.com/docs/API_Reference/Web_API_v3/Stats/advanced.html)
+
+SendGrid4r::REST::Stats::AggregatedBy::DAY, WEEK and MONTH is deprecated for aggregated_by parameter.
+
 ## #get_geo_stats
 Gets email statistics by country and state/province.
 ```Ruby
@@ -8,16 +11,13 @@ top_stats = client.get_geo_stats(
 top_stats = client.get_geo_stats(
   start_date: '2015-01-01',
   end_date:   '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK, # |DAY|WEEK|MONTH|
-  country: 'US'         # 'US'|'CA'
+  aggregated_by: :week, # |:day|:week|:month|
+  country: :US         # :US|:CA
 )
 puts top_stats          # => Array
 top_stats.each do |top_stat|
-  puts top_stat         # => SendGrid4r::REST::Stats::TopStat
   puts top_stat.date    # => '2015-01-01'
   top_stat.stats.each do |stat|
-    puts stat           # => SendGrid4r::REST::Stats::Stat
-    puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
     puts stat.metrics.clicks        # => 1
     puts stat.metrics.opens         # => 1
     puts stat.metrics.unique_clicks # => 1
@@ -37,15 +37,12 @@ top_stats = client.get_devices_stats(
 top_stats = client.get_devices_stats(
   start_date: '2015-01-01',
   end_date:   '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK # |DAY|WEEK|MONTH|
+  aggregated_by: :week, # |:day|:week|:month|
 )
 puts top_stats          # => Array
 top_stats.each do |top_stat|
-  puts top_stat         # => SendGrid4r::REST::Stats::TopStat
   puts top_stat.date    # => '2015-01-01'
   top_stat.stats.each do |stat|
-    puts stat           # => SendGrid4r::REST::Stats::Stat
-    puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
     puts stat.metrics.opens              # => 1
     puts stat.metrics.unique_opens       # => 1
     puts stat.name      # => 'Webmail'
@@ -63,15 +60,12 @@ stats = client.get_clients_stats(
 stat = client.get_clients_stats(
   start_date: '2015-01-01',
   end_date:   '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK # |DAY|WEEK|MONTH|
+  aggregated_by: :week, # |:day|:week|:month|
 )
 puts top_stats          # => Array
 top_stats.each do |top_stat|
-  puts top_stat         # => SendGrid4r::REST::Stats::TopStat
   puts top_stat.date    # => '2015-01-01'
   top_stat.stats.each do |stat|
-    puts stat           # => SendGrid4r::REST::Stats::Stat
-    puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
     puts stat.metrics.opens              # => 1
     puts stat.metrics.unique_opens       # => 1
     puts stat.name      # => 'Gmail'
@@ -85,21 +79,18 @@ Gets email statistics for a single client type.
 ```Ruby
 top_stats = client.get_clients_type_stats(
   start_date: '2015-01-01',
-  client_type: 'phone'  # 'phpne'|'tablet'|'webmail'|'desktop'
+  client_type: :phone   # :phone|:tablet|:webmail|:desktop
 )
 top_stats = client.get_clients_type_stats(
   start_date: '2015-01-01',
   end_date:   '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK, # |DAY|WEEK|MONTH|
-  client_type: 'phone'  # 'phpne'|'tablet'|'webmail'|'desktop'
+  aggregated_by: :week, # |:day|:week|:month|
+  client_type: :phone   # :phone|:tablet|:webmail|:desktop
 )
 puts top_stats          # => Array
 top_stats.each do |top_stat|
-  puts top_stat         # => SendGrid4r::REST::Stats::TopStat
   puts top_stat.date    # => '2015-01-01'
   top_stat.stats.each do |stat|
-    puts stat           # => SendGrid4r::REST::Stats::Stat
-    puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
     puts stat.metrics.opens              # => 1
     puts stat.metrics.unique_opens       # => 1
     puts stat.name      # => 'Gmail'
@@ -117,16 +108,13 @@ top_stats = client.get_mailbox_provider_stats(
 top_stats = client.get_mailbox_provider_stats(
   start_date: '2015-01-01',
   end_date:   '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK, # |DAY|WEEK|MONTH|
+  aggregated_by: :week, # |:day|:week|:month|
   esps: 'sss'
 )
 puts top_stats          # => Array
 top_stats.each do |top_stat|
-  puts top_stat         # => SendGrid4r::REST::Stats::TopStat
   puts top_stat.date    # => '2015-01-01'
   top_stat.stats.each do |stat|
-    puts stat           # => SendGrid4r::REST::Stats::Stat
-    puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
     puts stat.metrics.blocks             # => 1
     puts stat.metrics.bounces            # => 1
     puts stat.metrics.clicks             # => 1
@@ -152,16 +140,13 @@ top_stats = client.get_browsers_stats(
 top_stats = client.get_browsers_stats(
   start_date: '2015-01-01',
   end_date:   '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK, # |DAY|WEEK|MONTH|
+  aggregated_by: :week, # |:day|:week|:month|
   browsers: 'Chrome'
 )
 puts top_stats          # => Array
 top_stats.each do |top_stat|
-  puts top_stat         # => SendGrid4r::REST::Stats::TopStat
   puts top_stat.date    # => '2015-01-01'
   top_stat.stats.each do |stat|
-    puts stat           # => SendGrid4r::REST::Stats::Stat
-    puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
     puts stat.metrics.clicks             # => 1
     puts stat.metrics.unique_clicks      # => 1
     puts stat.name      # => 'Firefox'

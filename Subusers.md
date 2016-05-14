@@ -30,8 +30,7 @@ end
 ## #patch_subuser
 Enable/disable a subuser
 ```Ruby
-subuser = client.patch_subuser(username: 'subusername', disabled: true)
-# subuser is SendGrid4r::REST::Subusers::Subuser
+client.patch_subuser(username: 'subusername', disabled: true)
 ```
 
 ## #delete_subuser
@@ -46,7 +45,6 @@ Retrieve monitor settings
 monitor = client.get_subuser_monitor(
   username: 'subusername', email: 'test@example.com', frequency: 1
 )
-# monitor is SendGrid4r::REST::Subusers::Monitor
 puts monitor.email      # => 'test@example.com'
 puts monitor.frequency  # => 1
 ```
@@ -57,7 +55,8 @@ Create monitor settings
 monitor = client.post_subuser_monitor(
   username: 'subusername', email: 'test@example.com', frequency: 1
 )
-# monitor is SendGrid4r::REST::Subusers::Monitor
+puts monitor.email      # => 'test@example.com'
+puts monitor.frequency  # => 1
 ```
 
 ## #put_subuser_monitor
@@ -66,7 +65,8 @@ Update monitor settings
 monitor = client.put_subuser_monitor(
   username: 'subusername', email: 'test@example.com', frequency: 1
 )
-# monitor is SendGrid4r::REST::Subusers::Monitor
+puts monitor.email      # => 'test@example.com'
+puts monitor.frequency  # => 1
 ```
 
 ## #delete_subuser_monitor
@@ -81,7 +81,8 @@ Retrieve Subuser Reputations
 ```Ruby
 subusers = client.get_subuser_reputation(usernames: ['sub1', 'sub2'])
 subusers.each do |subuser|
-  # subuser is SendGrid4r::REST::Subusers::Subuser
+  puts subuser.username     # => 'Test@example.com'
+  puts subuser.reputation   # => 99.9
 end
 ```
 
@@ -89,5 +90,5 @@ end
 Update IPs assigned to a subuser
 ```Ruby
 subuser = client.put_subuser_assigned_ips(username: 'subusername', ips: ['xx.xx.xx.xx', 'yy.yy.yy.yy'])
-# subuser is SendGrid4r::REST::Subusers::Subuser
+puts subuser.ips  # => Array
 ```

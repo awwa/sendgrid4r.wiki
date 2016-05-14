@@ -1,4 +1,7 @@
 # [Category Stats](https://sendgrid.com/docs/API_Reference/Web_API_v3/Stats/categories.html)
+
+SendGrid4r::REST::Stats::AggregatedBy::DAY, WEEK and MONTH is deprecated for aggregated_by parameter.
+
 ## #get_category_stats
 Category Stats provide all of your user’s email statistics for your categories.
 ```Ruby
@@ -9,16 +12,13 @@ top_stats = client.get_category_stats(
 top_stats = client.get_category_stats(
   start_date: '2015-01-01',
   end_date:   '2015-01-02',
-  aggregated_by: SendGrid4r::REST::Stats::AggregatedBy::WEEK, # |DAY|WEEK|MONTH|
+  aggregated_by: :week, # |:day|:week|:month|
   categories: 'cat'
 )
 puts top_stats          # => Array
 top_stats.each do |top_stat|
-  puts top_stat         # => SendGrid4r::REST::Stats::TopStat
   puts top_stat.date    # => '2015-01-01'
   top_stat.stats.each do |stat|
-    puts stat           # => SendGrid4r::REST::Stats::Stat
-    puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
     puts stat.metrics.blocks             # => 1
     puts stat.metrics.bounce_drops       # => 1
     puts stat.metrics.bounces            # => 1
@@ -55,8 +55,6 @@ top_stat = client.get_categories_stats_sums(
 )
 puts top_stat.date    # => '2015-01-01'
 top_stat.stats.each do |stat|
-  puts stat           # => SendGrid4r::REST::Stats::Stat
-  puts stat.metrics   # => SendGrid4r::REST::Stats::Metric
   puts stat.metrics.blocks             # => 1
   puts stat.metrics.bounce_drops       # => 1
   puts stat.metrics.bounces            # => 1

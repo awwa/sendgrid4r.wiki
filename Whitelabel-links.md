@@ -4,25 +4,24 @@ List all Links
 ```Ruby
 links = client.get_wl_links
 links.each do |link|
-  # link is SendGrid4r::REST::Whitelabel::Links::Link
-  link.id         # => 1
-  link.domain     # => 'example.com'
-  link.subdomain  # => 'mail'
-  link.username   # => 'john@example.com'
-  link.user_id    # => 7
-  link.default    # => true/false
-  link.valid      # => true/false
-  link.legacy     # => true/false
+  puts link.id         # => 1
+  puts link.domain     # => 'example.com'
+  puts link.subdomain  # => 'mail'
+  puts link.username   # => 'john@example.com'
+  puts link.user_id    # => 7
+  puts link.default    # => true/false
+  puts link.valid      # => true/false
+  puts link.legacy     # => true/false
 
-  link.dns.domain_cname.host  # => 'mail.example.com'
-  link.dns.domain_cname.type  # => 'cname'
-  link.dns.domain_cname.data  # => 'sendgrid.net'
-  link.dns.domain_cname.valid # => true/false
+  puts link.dns.domain_cname.host  # => 'mail.example.com'
+  puts link.dns.domain_cname.type  # => 'cname'
+  puts link.dns.domain_cname.data  # => 'sendgrid.net'
+  puts link.dns.domain_cname.valid # => true/false
 
-  link.dns.owner_cname.host   # => '7.example.com'
-  link.dns.owner_cname.type   # => 'cname'
-  link.dns.owner_cname.data   # => 'sendgrid.net'
-  link.dns.owner_cname.valid  # => true/false
+  puts link.dns.owner_cname.host   # => '7.example.com'
+  puts link.dns.owner_cname.type   # => 'cname'
+  puts link.dns.owner_cname.data   # => 'sendgrid.net'
+  puts link.dns.owner_cname.valid  # => true/false
 end
 ```
 
@@ -30,21 +29,72 @@ end
 Create a Link
 ```Ruby
 link = client.post_wl_link(domain: 'example.com', subdomain: 'mail')
-# link is SendGrid4r::REST::Whitelabel::Links::Link
+puts link.id         # => 1
+puts link.domain     # => 'example.com'
+puts link.subdomain  # => 'mail'
+puts link.username   # => 'john@example.com'
+puts link.user_id    # => 7
+puts link.default    # => true/false
+puts link.valid      # => true/false
+puts link.legacy     # => true/false
+
+puts link.dns.domain_cname.host  # => 'mail.example.com'
+puts link.dns.domain_cname.type  # => 'cname'
+puts link.dns.domain_cname.data  # => 'sendgrid.net'
+puts link.dns.domain_cname.valid # => true/false
+
+puts link.dns.owner_cname.host   # => '7.example.com'
+puts link.dns.owner_cname.type   # => 'cname'
+puts link.dns.owner_cname.data   # => 'sendgrid.net'
+puts link.dns.owner_cname.valid  # => true/false
 ```
 
 ## #get_wl_link
 Retrieve a Link
 ```Ruby
 link = client.get_wl_link(id: 1)
-# link is SendGrid4r::REST::Whitelabel::Links::Link
+puts link.id         # => 1
+puts link.domain     # => 'example.com'
+puts link.subdomain  # => 'mail'
+puts link.username   # => 'john@example.com'
+puts link.user_id    # => 7
+puts link.default    # => true/false
+puts link.valid      # => true/false
+puts link.legacy     # => true/false
+
+puts link.dns.domain_cname.host  # => 'mail.example.com'
+puts link.dns.domain_cname.type  # => 'cname'
+puts link.dns.domain_cname.data  # => 'sendgrid.net'
+puts link.dns.domain_cname.valid # => true/false
+
+puts link.dns.owner_cname.host   # => '7.example.com'
+puts link.dns.owner_cname.type   # => 'cname'
+puts link.dns.owner_cname.data   # => 'sendgrid.net'
+puts link.dns.owner_cname.valid  # => true/false
 ```
 
 ## #patch_wl_link
 Update a Link
 ```Ruby
 link = client.patch_wl_link(id: 1, default: true)
-# link is SendGrid4r::REST::Whitelabel::Links::Link
+puts link.id         # => 1
+puts link.domain     # => 'example.com'
+puts link.subdomain  # => 'mail'
+puts link.username   # => 'john@example.com'
+puts link.user_id    # => 7
+puts link.default    # => true/false
+puts link.valid      # => true/false
+puts link.legacy     # => true/false
+
+puts link.dns.domain_cname.host  # => 'mail.example.com'
+puts link.dns.domain_cname.type  # => 'cname'
+puts link.dns.domain_cname.data  # => 'sendgrid.net'
+puts link.dns.domain_cname.valid # => true/false
+
+puts link.dns.owner_cname.host   # => '7.example.com'
+puts link.dns.owner_cname.type   # => 'cname'
+puts link.dns.owner_cname.data   # => 'sendgrid.net'
+puts link.dns.owner_cname.valid  # => true/false
 ```
 
 ## #delete_wl_link
@@ -57,21 +107,60 @@ client.delete_wl_link(id: 1)
 Default Link
 ```Ruby
 link = client.get_default_wl_link(domain: 'example.com')
-# link is SendGrid4r::REST::Whitelabel::Links::Link
+puts link.id         # => 1
+puts link.domain     # => 'example.com'
+puts link.subdomain  # => 'mail'
+puts link.username   # => 'john@example.com'
+puts link.user_id    # => 7
+puts link.default    # => true/false
+puts link.valid      # => true/false
+puts link.legacy     # => true/false
+
+puts link.dns.domain_cname.host  # => 'mail.example.com'
+puts link.dns.domain_cname.type  # => 'cname'
+puts link.dns.domain_cname.data  # => 'sendgrid.net'
+puts link.dns.domain_cname.valid # => true/false
+
+puts link.dns.owner_cname.host   # => '7.example.com'
+puts link.dns.owner_cname.type   # => 'cname'
+puts link.dns.owner_cname.data   # => 'sendgrid.net'
+puts link.dns.owner_cname.valid  # => true/false
 ```
 
 ## #validate_link
 Validate a Link
 ```Ruby
 result = client.validate_wl_link(id: 1)
-result is SendGrid4r::REST::Whitelabel::Links::Result
+puts result.id     # => 1,
+puts result.valid  #{ => true/false
+puts result.validation_results.domain_cname.valid  # => true/false,
+puts result.validation_results.domain_cname.reason # => String
+puts result.validation_results.owner_cname.valid   # => true/false
+puts result.validation_results.owner_cname.reason  # => String
 ```
 
 ## #get_associated_wl_link
 List Associated Link
 ```Ruby
 link = client.get_associated_wl_link(username: 'subusername')
-# link is SendGrid4r::REST::Whitelabel::Links::Link
+puts link.id         # => 1
+puts link.domain     # => 'example.com'
+puts link.subdomain  # => 'mail'
+puts link.username   # => 'usbusername'
+puts link.user_id    # => 7
+puts link.default    # => true/false
+puts link.valid      # => true/false
+puts link.legacy     # => true/false
+
+puts link.dns.domain_cname.host  # => 'mail.example.com'
+puts link.dns.domain_cname.type  # => 'cname'
+puts link.dns.domain_cname.data  # => 'sendgrid.net'
+puts link.dns.domain_cname.valid # => true/false
+
+puts link.dns.owner_cname.host   # => '7.example.com'
+puts link.dns.owner_cname.type   # => 'cname'
+puts link.dns.owner_cname.data   # => 'sendgrid.net'
+puts link.dns.owner_cname.valid  # => true/false
 ```
 
 ## #disassociate_wl_link
@@ -84,5 +173,22 @@ client.disassociate_wl_link(username: 'subusername')
 Associate Link
 ```Ruby
 link = client.associate_wl_link(id: 1, username: 'subusername')
-# link is SendGrid4r::REST::Whitelabel::Links::Link
+puts link.id         # => 1
+puts link.domain     # => 'example.com'
+puts link.subdomain  # => 'mail'
+puts link.username   # => 'subusername'
+puts link.user_id    # => 7
+puts link.default    # => true/false
+puts link.valid      # => true/false
+puts link.legacy     # => true/false
+
+puts link.dns.domain_cname.host  # => 'mail.example.com'
+puts link.dns.domain_cname.type  # => 'cname'
+puts link.dns.domain_cname.data  # => 'sendgrid.net'
+puts link.dns.domain_cname.valid # => true/false
+
+puts link.dns.owner_cname.host   # => '7.example.com'
+puts link.dns.owner_cname.type   # => 'cname'
+puts link.dns.owner_cname.data   # => 'sendgrid.net'
+puts link.dns.owner_cname.valid  # => true/false
 ```
