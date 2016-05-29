@@ -25,6 +25,7 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
       - [Recipients](Contacts-Recipients)
       - [Reserved Fields](Contacts-Reserved-Fields)
       - [Segemts](Contacts-Segments)
+    - [Sender Identities](Senders)
   - Categories
     - [Categories](Categories)
   - IP Management

@@ -77,3 +77,71 @@ top_stat.stats.each do |stat|
   puts stat.type      # => 'subuser'
 end
 ```
+
+## #get_subusers_stats_montyly
+Retrieve the monthly email statistics for all subusers over the given date range.
+```Ruby
+top_stat = client.get_subusers_stats_monthly(
+  date:     '2015-01-01',
+  subuser:  'subuser',
+  sort_by_metric: :opens,
+  sort_by_direction: :desc, # :desc|:asc
+  limit:    5,
+  offset:   0
+)
+puts top_stat.date    # => '2015-01-01'
+top_stat.stats.each do |stat|
+  puts stat.metrics.blocks             # => 1
+  puts stat.metrics.bounce_drops       # => 1
+  puts stat.metrics.bounces            # => 1
+  puts stat.metrics.clicks             # => 1
+  puts stat.metrics.deferred           # => 1
+  puts stat.metrics.delivered          # => 1
+  puts stat.metrics.invalid_emails     # => 1
+  puts stat.metrics.opens              # => 1
+  puts stat.metrics.processed          # => 1
+  puts stat.metrics.requests           # => 1
+  puts stat.metrics.spam_report_drops  # => 1
+  puts stat.metrics.spam_reports       # => 1
+  puts stat.metrics.unique_clicks      # => 1
+  puts stat.metrics.unique_opens       # => 1
+  puts stat.metrics.unsubscribe_drops  # => 1
+  puts stat.metrics.unsubscribes       # => 1
+  puts stat.name      # => 'user1'
+  puts stat.type      # => 'subuser'
+end
+```
+
+## #get_subuser_stats_monthly
+Retrieve the monthly email statistics for a single subuser.
+```Ruby
+top_stat = client.get_subuser_stats_monthly(
+  subuser_name: 'subuser',
+  date: '2015-01-01',
+  sort_by_metric: :opens,
+  sort_by_direction: :desc, # :desc|:asc
+  limit: 5,
+  offset: 0
+)
+puts top_stat.date    # => '2015-01-01'
+top_stat.stats.each do |stat|
+  puts stat.metrics.blocks             # => 1
+  puts stat.metrics.bounce_drops       # => 1
+  puts stat.metrics.bounces            # => 1
+  puts stat.metrics.clicks             # => 1
+  puts stat.metrics.deferred           # => 1
+  puts stat.metrics.delivered          # => 1
+  puts stat.metrics.invalid_emails     # => 1
+  puts stat.metrics.opens              # => 1
+  puts stat.metrics.processed          # => 1
+  puts stat.metrics.requests           # => 1
+  puts stat.metrics.spam_report_drops  # => 1
+  puts stat.metrics.spam_reports       # => 1
+  puts stat.metrics.unique_clicks      # => 1
+  puts stat.metrics.unique_opens       # => 1
+  puts stat.metrics.unsubscribe_drops  # => 1
+  puts stat.metrics.unsubscribes       # => 1
+  puts stat.name      # => 'user1'
+  puts stat.type      # => 'subuser'
+end
+```
