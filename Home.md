@@ -6,6 +6,7 @@ See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.htm
 - [Installation](Installation)
 - Usage
   - [Create a client instance](Create-A-Client-Instance)
+  - [Send Mail](Mail)
   - [Blocks](Blocks)
   - [Bounces](Bounces)
   - [Invalid Emails](InvalidEmails)
