@@ -25,7 +25,7 @@ puts edit_group.unsubscribes  # => Fixnum
 ## #get_groups
 Retrieve all suppression groups associated with your account.
 ```Ruby
-groups = client.get_groups
+groups = client.get_groups(ids: [ 100, 200 ])
 groups.each do |group|
   puts group.id                 # => Fixnum
   puts group.name               # => 'Newsletters'

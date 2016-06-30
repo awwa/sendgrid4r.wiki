@@ -4,9 +4,11 @@ This gem allows you to quickly and easily access to SendGrid Web API v3 for Ruby
 See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.html) for more detail
 
 - [Installation](Installation)
-- Usage
+- Command line interface Usage
+- Ruby library Usage
   - [Create a client instance](Create-A-Client-Instance)
   - [Mail Send](Mail)
+  - [Alerts](Alerts)
   - [Blocks](Blocks)
   - [Bounces](Bounces)
   - [Invalid Emails](InvalidEmails)
