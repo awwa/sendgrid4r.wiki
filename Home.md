@@ -2,10 +2,8 @@
 
 This gem allows you to quickly and easily access to SendGrid Web API v3 for Ruby.
 See [api reference](https://sendgrid.com/docs/API_Reference/Web_API_v3/index.html) for more details.
-Also this gem provides `sg` command. `sg` is the command line interface to access SendGrid APIs. See [Command line interface Usage](Cli) for more details.
 
 - [Installation](Installation)
-- [Command line interface Usage](Cli)
 - Ruby library Usage
   - [Create a client instance](Create-A-Client-Instance)
   - [Mail Send](Mail)
