@@ -12,7 +12,7 @@ puts list.recipient_count # => Fixnum
 Read all Lists.
 ```Ruby
 lists = client.get_lists
-lists.each do |list|
+lists.lists.each do |list|
   puts list.id              # => Fixnum
   puts list.name            # => 'new_list'
   puts list.recipient_count # => Fixnum
