@@ -38,9 +38,9 @@ domains.each do |domain|
 
   # automatic_security : false
   puts domain.dns.mail_server.valid   # => true/false
-  puts domain_dns.mail_server.type    # => 'mx'
-  puts domain_dns.mail_server.host    # => 'mail.example.com'
-  puts domain_dns.mail_server.data    # => 'mx.sendgrid.net.'
+  puts domain.dns.mail_server.type    # => 'mx'
+  puts domain.dns.mail_server.host    # => 'mail.example.com'
+  puts domain.dns.mail_server.data    # => 'mx.sendgrid.net.'
 
   puts domain.dns.subdomain_spf.valid # => true/false
   puts domain.dns.subdomain_spf.type  # => 'txt'
